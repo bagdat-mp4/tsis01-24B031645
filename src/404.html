@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'">
+  <meta name="robots" content="noindex">
+  <title>Page not found — Bagdat Amantay</title>
+  <meta name="description" content="Personal website of Bagdat Amantay: Information Systems student at KBTU interested in AI engineering and data.">
+  <meta name="theme-color" content="#07070d">
+  <!-- Absolute paths: this page is shown for any missing URL, at any depth -->
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="/css/style.css?v=1">
+  <script src="/js/lang/kk.js?v=1" defer></script>
+  <script src="/js/lang/ru.js?v=1" defer></script>
+  <script src="/js/lang/en.js?v=1" defer></script>
+  <script src="/js/i18n.js?v=1" defer></script>
+  <script src="/js/background.js?v=1" defer></script>
+</head>
+<body data-title-key="meta.title404">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas><div class="bg-grain"></div></div>
+
+  <header class="site-header">
+    <div class="header-inner glass">
+      <a class="logo" href="/" data-i18n-attr="aria-label:logo.label" aria-label="Bagdat Amantay — back to top">
+        <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="44" height="44" rx="14" class="logo-box"/>
+          <path d="M12 34V14h8.5a5 5 0 0 1 0 10H12m8.5 0a5 5 0 0 1 0 10H12M26 34l6-20 6 20m-9.8-6h7.6" class="logo-path"/>
+        </svg>
+      </a>
+      <div role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Choose language" class="lang-switch push-right">
+        <button type="button" class="lang-btn" data-lang-btn="kk" data-testid="lang-kk" lang="kk" aria-pressed="false">KK</button>
+        <button type="button" class="lang-btn" data-lang-btn="ru" data-testid="lang-ru" lang="ru" aria-pressed="false">RU</button>
+        <button type="button" class="lang-btn" data-lang-btn="en" data-testid="lang-en" lang="en" aria-pressed="true">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="error-page" tabindex="-1">
+    <div>
+      <p class="error-code" aria-hidden="true">404</p>
+      <div class="card glass">
+        <h1 data-i18n="e404.title">Page not found</h1>
+        <p data-i18n="e404.text">This page does not exist or has been moved.</p>
+        <a class="btn btn-primary" href="/" data-i18n="e404.home">Back to the home page</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

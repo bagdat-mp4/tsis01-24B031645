@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Bagdat Amantay — Information Systems student, KBTU</title>
+  <meta name="description" content="Personal website of Bagdat Amantay: Information Systems student at KBTU interested in AI engineering and data.">
+  <meta name="theme-color" content="#07070d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bagdat Amantay">
+  <meta property="og:locale" content="en_US">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=1">
+  <script src="js/lang/kk.js?v=1" defer></script>
+  <script src="js/lang/ru.js?v=1" defer></script>
+  <script src="js/lang/en.js?v=1" defer></script>
+  <script src="js/i18n.js?v=1" defer></script>
+  <script src="js/background.js?v=1" defer></script>
+  <script src="js/main.js?v=1" defer></script>
+</head>
+<body data-title-key="meta.title">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <!-- Animated gradient (WebGL). Falls back to the CSS gradient of .bg when WebGL is not available. -->
+  <div class="bg" aria-hidden="true"><canvas id="bg-canvas"></canvas><div class="bg-grain"></div></div>
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner glass">
+      <a class="logo" href="#intro" data-i18n-attr="aria-label:logo.label" aria-label="Bagdat Amantay — back to top">
+        <svg viewBox="0 0 48 48" width="36" height="36" aria-hidden="true" focusable="false">
+          <rect x="2" y="2" width="44" height="44" rx="14" class="logo-box"/>
+          <path d="M12 34V14h8.5a5 5 0 0 1 0 10H12m8.5 0a5 5 0 0 1 0 10H12M26 34l6-20 6 20m-9.8-6h7.6" class="logo-path"/>
+        </svg>
+      </a>
+
+      <button class="menu-btn" type="button" data-testid="menu" aria-expanded="false" aria-controls="site-nav" data-i18n-attr="aria-label:nav.menu" aria-label="Open menu">
+        <span class="menu-bar"></span><span class="menu-bar"></span><span class="menu-bar"></span>
+      </button>
+
+      <div class="nav-panel" id="site-nav">
+        <nav data-i18n-attr="aria-label:nav.label" aria-label="Main navigation">
+          <ul class="nav-list">
+            <li><a href="#intro" data-i18n="nav.intro">Home</a></li>
+            <li><a href="#education" data-i18n="nav.education">Education</a></li>
+            <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+            <li><a href="#activities" data-i18n="nav.activities">Activities</a></li>
+            <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+            <li><a href="#plans" data-i18n="nav.plans">Plans</a></li>
+            <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="lang-switch" role="group" data-i18n-attr="aria-label:nav.lang" aria-label="Choose language">
+          <button type="button" class="lang-btn" data-lang-btn="kk" data-testid="lang-kk" lang="kk" aria-pressed="false">KK</button>
+          <button type="button" class="lang-btn" data-lang-btn="ru" data-testid="lang-ru" lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang-btn="en" data-testid="lang-en" lang="en" aria-pressed="true">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- INTRO -->
+    <section class="hero" id="intro" data-section="intro" aria-labelledby="intro-title">
+      <div class="hero-text">
+        <p class="kicker reveal" data-i18n="intro.kicker">Hello, I'm</p>
+        <h1 class="hero-name" id="intro-title" data-i18n="intro.name">Bagdat Amantay</h1>
+        <p class="hero-role reveal" data-i18n="intro.role">Information Systems student at KBTU · AI engineering &amp; data</p>
+        <p class="hero-intro reveal" data-i18n="intro.text">I am a third-year student at Kazakh-British Technical University.</p>
+        <div class="hero-cta reveal">
+          <a class="btn btn-primary" href="#contact"><span data-i18n="intro.cta1">Contact me</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5 12h14m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="btn btn-ghost" href="#projects" data-i18n="intro.cta2">See projects</a>
+        </div>
+        <dl class="stats reveal">
+          <div><dt><span data-i18n="intro.stat1n">3rd</span></dt><dd data-i18n="intro.stat1">year at KBTU</dd></div>
+          <div><dt><span class="count" data-to="1">1</span></dt><dd data-i18n="intro.stat2">hackathon</dd></div>
+          <div><dt><span class="count" data-to="3">3</span></dt><dd data-i18n="intro.stat3">certificates</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="orbit orbit-1" aria-hidden="true"></div>
+        <div class="orbit orbit-2" aria-hidden="true"></div>
+        <!-- Photo will be added later; until then an animated monogram is shown. -->
+        <div class="avatar glass">
+          <svg class="monogram" viewBox="0 0 200 200" role="img" data-i18n-attr="aria-label:intro.photoAlt" aria-label="Animated monogram BA — logo of Bagdat Amantay">
+            <defs>
+              <linearGradient id="mono-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#c6ff3d"/><stop offset="1" stop-color="#8b6cff"/>
+              </linearGradient>
+            </defs>
+            <path class="mono-path" d="M40 150V50h38a24 24 0 0 1 0 48H40m38 0a26 26 0 0 1 0 52H40M110 150l30-100 30 100m-49-30h38"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="ticker" aria-hidden="true">
+        <div class="ticker-track">
+          <span>SQL</span><span>Python</span><span>Triton</span><span>QLoRA</span><span>HTML · CSS · JS</span><span>WebGL</span><span>Git</span><span>Kaggle</span>
+          <span>SQL</span><span>Python</span><span>Triton</span><span>QLoRA</span><span>HTML · CSS · JS</span><span>WebGL</span><span>Git</span><span>Kaggle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education" data-section="education" aria-labelledby="edu-title">
+      <header class="section-head reveal">
+        <span class="section-num">01</span>
+        <h2 id="edu-title" data-i18n="edu.title">Education</h2>
+        <p data-i18n="edu.lead">Where I study and where I come from.</p>
+      </header>
+      <ol class="timeline">
+        <li class="timeline-item reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card glass spot">
+            <p class="meta mono" data-i18n="edu.kbtu.period">2024 — now</p>
+            <h3 data-i18n="edu.kbtu.name">Kazakh-British Technical University (KBTU), Almaty</h3>
+            <p data-i18n="edu.kbtu.text">Bachelor's programme in Information Systems, 3rd year.</p>
+          </article>
+        </li>
+        <li class="timeline-item reveal">
+          <span class="timeline-dot" aria-hidden="true"></span>
+          <article class="card glass spot">
+            <p class="meta mono" data-i18n="edu.school.period">Before 2024</p>
+            <h3 data-i18n="edu.school.name">School No. 15, Talgar district, Almaty region</h3>
+            <p data-i18n="edu.school.text">General secondary education.</p>
+          </article>
+        </li>
+      </ol>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section class="section" id="subjects" data-section="subjects" aria-labelledby="sub-title">
+      <header class="section-head reveal">
+        <span class="section-num">02</span>
+        <h2 id="sub-title" data-i18n="sub.title">Subjects</h2>
+        <p data-i18n="sub.lead">Selected KBTU courses I have completed or am taking now.</p>
+      </header>
+      <div class="filters reveal" role="group" data-i18n-attr="aria-label:sub.filter" aria-label="Filter subjects">
+        <button type="button" class="chip is-active" data-filter="all" aria-pressed="true" data-i18n="sub.all">All</button>
+        <button type="button" class="chip" data-filter="cs" aria-pressed="false" data-i18n="sub.cs">Programming</button>
+        <button type="button" class="chip" data-filter="data" aria-pressed="false" data-i18n="sub.data">Data &amp; math</button>
+        <button type="button" class="chip" data-filter="systems" aria-pressed="false" data-i18n="sub.systems">Systems</button>
+        <button type="button" class="chip" data-filter="creative" aria-pressed="false" data-i18n="sub.creative">Other</button>
+        <button type="button" class="chip" data-filter="current" aria-pressed="false" data-i18n="sub.current">Now studying</button>
+      </div>
+      <ul class="subject-grid" id="subject-grid" aria-live="polite"></ul>
+    </section>
+
+    <!-- ACTIVITIES -->
+    <section class="section" id="activities" data-section="activities" aria-labelledby="act-title">
+      <header class="section-head reveal">
+        <span class="section-num">03</span>
+        <h2 id="act-title" data-i18n="act.title">Activities</h2>
+        <p data-i18n="act.lead">Achievements, hackathons and what I do outside lectures.</p>
+      </header>
+      <div class="act-layout">
+        <div class="reveal">
+          <h3 class="sub-head" data-i18n="act.achTitle">Achievements</h3>
+          <ul class="ach-list" id="ach-list"></ul>
+        </div>
+        <div class="act-side">
+          <article class="card glass spot reveal">
+            <h3 data-i18n="act.hobTitle">Hobbies</h3>
+            <ul class="hobbies">
+              <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="14" cy="4" r="2"/><path d="M7 21l3-6 3 2v4m-6-9 3-3 4 1 3 3h3M10 12l-3 1"/></svg><span data-i18n="act.hob1">Running</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m12 7 4 3-1.5 4.5h-5L8 10z"/></svg><span data-i18n="act.hob2">Football</span></li>
+              <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="m3 10 18-4M8 9l-1-4m6 3-1-4"/></svg><span data-i18n="act.hob3">Films</span></li>
+            </ul>
+            <p data-i18n="act.hobText">Running and football keep my head clear.</p>
+          </article>
+          <article class="card glass spot reveal">
+            <h3 data-i18n="act.extraTitle">Extracurricular</h3>
+            <p data-i18n="act.extraText">Hackathons.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="section" id="projects" data-section="projects" aria-labelledby="prj-title">
+      <header class="section-head reveal">
+        <span class="section-num">04</span>
+        <h2 id="prj-title" data-i18n="prj.title">Projects</h2>
+        <p data-i18n="prj.lead">Things I built and can show.</p>
+      </header>
+      <div class="project-grid">
+        <article class="card glass spot project project-main reveal">
+          <p class="tag mono" data-i18n="prj.kitai.tag">Hackathon · AI engineering</p>
+          <h3 data-i18n="prj.kitai.name">KitAi — faster QLoRA fine-tuning</h3>
+          <p data-i18n="prj.kitai.text">Decentrathon 6.0 task.</p>
+          <ul class="metrics">
+            <li><strong class="metric-num" data-to="1.6" data-suffix="×">1.6×</strong><span data-i18n="prj.kitai.r1">1.6× faster training</span></li>
+            <li><strong class="metric-num" data-to="4.1" data-suffix="×">4.1×</strong><span data-i18n="prj.kitai.r2">4.1× less GPU memory</span></li>
+            <li><strong class="metric-num" data-to="10" data-suffix="/10">10/10</strong><span data-i18n="prj.kitai.r3">all 10 jury checks passed</span></li>
+          </ul>
+          <p class="stack mono"><span data-i18n="prj.stack">Stack</span>: Python · Triton · QLoRA · Qwen2.5-1.5B · Kaggle T4</p>
+        </article>
+        <article class="card glass spot project reveal">
+          <p class="tag mono" data-i18n="prj.site.tag">Course project · Web</p>
+          <h3 data-i18n="prj.site.name">This website</h3>
+          <p data-i18n="prj.site.text">A trilingual personal website.</p>
+          <p class="stack mono"><span data-i18n="prj.stack">Stack</span>: HTML · CSS · JavaScript · WebGL</p>
+          <a class="link-arrow" href="https://github.com/bagdat-mp4/tsis01-24B031645" target="_blank" rel="noopener noreferrer"><span data-i18n="prj.site.link">Source code on GitHub</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 17 17 7m-8 0h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PLANS -->
+    <section class="section" id="plans" data-section="plans" aria-labelledby="plan-title">
+      <header class="section-head reveal">
+        <span class="section-num">05</span>
+        <h2 id="plan-title" data-i18n="plan.title">Plans</h2>
+        <p data-i18n="plan.lead">Where I am heading.</p>
+      </header>
+      <ol class="path">
+        <li class="path-step card glass spot reveal"><span class="path-num mono">01</span><h3 data-i18n="plan.p1.t">Now</h3><p data-i18n="plan.p1">Machine learning and AI engineering.</p></li>
+        <li class="path-step card glass spot reveal"><span class="path-num mono">02</span><h3 data-i18n="plan.p2.t">Next</h3><p data-i18n="plan.p2">Internship in AI or data engineering.</p></li>
+        <li class="path-step card glass spot reveal"><span class="path-num mono">03</span><h3 data-i18n="plan.p3.t">Long term</h3><p data-i18n="plan.p3">Graduate and work as an engineer.</p></li>
+      </ol>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" data-section="contact" aria-labelledby="con-title">
+      <header class="section-head reveal">
+        <span class="section-num">06</span>
+        <h2 id="con-title" data-i18n="con.title">Contact</h2>
+        <p data-i18n="con.lead">The easiest way to reach me is e-mail.</p>
+      </header>
+      <div class="contact-layout">
+        <ul class="contact-links reveal">
+          <li>
+            <a class="contact-card glass spot" id="email-link" href="#contact">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              <span><small data-i18n="con.email">E-mail</small><span class="contact-value" id="email-text">—</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="contact-card glass spot" href="https://github.com/bagdat-mp4" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>
+              <span><small data-i18n="con.github">GitHub</small><span class="contact-value">github.com/bagdat-mp4</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <form class="contact-form card glass reveal" id="contact-form" novalidate>
+          <h3 data-i18n="con.formTitle">Write a message</h3>
+          <div class="field">
+            <label for="f-name" data-i18n="con.name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="f-name-err" data-i18n-attr="placeholder:con.namePh" placeholder="e.g. Aigerim">
+            <p class="field-error" id="f-name-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-mail" data-i18n="con.mail">Your e-mail</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="f-mail-err" data-i18n-attr="placeholder:con.mailPh" placeholder="name@example.com">
+            <p class="field-error" id="f-mail-err" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="f-msg" data-i18n="con.msg">Message</label>
+            <textarea id="f-msg" name="message" rows="5" maxlength="1000" required aria-describedby="f-msg-err f-msg-count" data-i18n-attr="placeholder:con.msgPh" placeholder="Hi Bagdat, …"></textarea>
+            <p class="field-hint mono" id="f-msg-count"><span id="msg-count">0</span>/1000 <span data-i18n="con.count">characters</span></p>
+            <p class="field-error" id="f-msg-err" role="alert"></p>
+          </div>
+          <button class="btn btn-primary" type="submit" data-i18n="con.send">Send</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- PRIVACY -->
+    <section class="section section-narrow" id="privacy" data-section="privacy" aria-labelledby="priv-title">
+      <div class="card glass reveal">
+        <h2 id="priv-title" data-i18n="priv.title">Privacy</h2>
+        <p data-i18n="priv.text1">This site publishes only information I chose to share.</p>
+        <p data-i18n="priv.text2">The site does not use cookies, analytics or trackers.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p data-i18n="foot.made">Designed and built by Bagdat Amantay with AI assistance, 2026.</p>
+    <a href="#intro" data-i18n="foot.top">Back to top</a>
+  </footer>
+</body>
+</html>
