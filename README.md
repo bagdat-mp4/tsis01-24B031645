@@ -53,6 +53,7 @@ src/                    website = contents of htdocs/
   js/background.js      WebGL gradient
   js/lang/{kk,ru,en}.js all texts (content separated from markup)
   img/                  favicon (photo will be added)
+tests/                  static-check.mjs (Node), browser-check.js (paste in DevTools console)
 docs/                   T1–T8 documentation, requirements.csv, tests.csv
   diagrams/             Mermaid / PlantUML sources, wireframes (SVG)
   evidence/             screenshots, initial prompt, first output
