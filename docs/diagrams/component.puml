@@ -1,0 +1,41 @@
+@startuml component
+title Component diagram — Bagdat Amantay personal website
+skinparam componentStyle rectangle
+
+node "InfinityFree hosting (HTTPS)\nhtdocs/" {
+  artifact "index.html" as HTML
+  artifact "404.html" as E404
+  artifact ".htaccess" as HT
+  folder "css/" { artifact "style.css" as CSS }
+  folder "js/" {
+    component "i18n.js\n(language engine)" as I18N
+    component "main.js\n(menu, reveal, form, e-mail)" as MAIN
+    component "background.js\n(WebGL gradient)" as BG
+    folder "lang/" {
+      component "kk.js" as KK
+      component "ru.js" as RU
+      component "en.js" as EN
+    }
+  }
+}
+
+cloud "Google Fonts (HTTPS)" as GF
+actor Visitor
+component "Visitor's mail app" as MAIL
+database "localStorage\n(chosen language)" as LS
+
+Visitor --> HTML : HTTPS GET
+HT ..> E404 : ErrorDocument 404
+HTML --> CSS
+HTML --> I18N
+HTML --> MAIN
+HTML --> BG
+HTML ..> GF : fonts
+I18N --> KK
+I18N --> RU
+I18N --> EN
+I18N --> LS
+MAIN --> I18N : current language,\ntranslated errors
+MAIN ..> MAIL : mailto: link
+E404 --> I18N
+@enduml

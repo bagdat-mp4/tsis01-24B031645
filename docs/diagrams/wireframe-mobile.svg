@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1300" font-family="Arial, sans-serif" font-size="14">
+<title>Low-fidelity wireframe — mobile (375 px)</title>
+<rect width="400" height="1300" fill="#fff"/>
+<g fill="none" stroke="#333" stroke-width="2">
+<rect x="12" y="12" width="376" height="56"/><rect x="24" y="24" width="34" height="32"/><rect x="330" y="24" width="44" height="32"/>
+<rect x="12" y="84" width="376" height="300" stroke-dasharray="8 6"/>
+<circle cx="200" cy="160" r="55"/><rect x="32" y="230" width="336" height="40"/><rect x="32" y="282" width="336" height="44"/><rect x="32" y="336" width="160" height="36"/><rect x="208" y="336" width="160" height="36"/>
+<rect x="12" y="400" width="376" height="170"/><line x1="40" y1="440" x2="40" y2="555"/><rect x="58" y="440" width="310" height="50"/><rect x="58" y="505" width="310" height="50"/>
+<rect x="12" y="586" width="376" height="260"/><rect x="28" y="630" width="344" height="95"/><rect x="28" y="735" width="344" height="95"/>
+<rect x="12" y="862" width="376" height="130"/><rect x="12" y="1008" width="376" height="120"/>
+<rect x="12" y="1144" width="376" height="140"/>
+</g>
+<g fill="#333">
+<text x="30" y="45">BA</text><text x="338" y="45">☰ menu</text>
+<text x="120" y="164">photo / logo</text><text x="40" y="255">H1: Name</text><text x="40" y="308">Role + intro</text>
+<text x="24" y="425">education timeline</text><text x="24" y="612">subjects — cards in 1 column</text>
+<text x="24" y="888">activities</text><text x="24" y="1034">projects · plans</text><text x="24" y="1170">contact form + privacy</text>
+</g>
+<g fill="none" stroke="#c00" stroke-width="2" stroke-dasharray="4 4"><rect x="200" y="70" width="188" height="230"/></g>
+<g fill="#c00"><text x="210" y="95">Open menu:</text><text x="210" y="120">section links</text><text x="210" y="145">KK RU EN</text><text x="210" y="170">(data-testid="menu")</text></g>
+</svg>

@@ -1,0 +1,23 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant B as Browser (index.html)
+    participant I as i18n.js
+    participant D as Language dictionaries<br/>(lang/kk.js, ru.js, en.js)
+    participant S as localStorage
+
+    V->>B: Opens https://<subdomain>/?lang=ru
+    B->>I: init()
+    I->>I: pick language: ?lang → localStorage → navigator.language → "kk"
+    I->>D: get dictionary for "ru"
+    D-->>I: { nav.education: "Образование", ... }
+    I->>B: fill every [data-i18n] element, title, meta description
+    I->>B: set <html lang="ru">, mark RU button aria-pressed="true"
+    I->>S: save "ru"
+    V->>B: Clicks button [data-testid="lang-kk"]
+    B->>I: setLanguage("kk")
+    I->>D: get dictionary for "kk"
+    D-->>I: { nav.education: "Білім", ... }
+    I->>B: re-render texts, <html lang="kk">, update URL ?lang=kk (history.replaceState)
+    I->>S: save "kk"
+    Note over V,B: Scroll position stays the same — the visitor is not lost

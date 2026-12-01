@@ -1,0 +1,12 @@
+flowchart TD
+    ROOT["/ (index.html)<br/>?lang=kk | ru | en"]
+    ROOT --> INTRO["#intro<br/>Intro"]
+    ROOT --> EDU["#education<br/>Education timeline"]
+    ROOT --> SUB["#subjects<br/>Completed and current subjects"]
+    ROOT --> ACT["#activities<br/>Achievements, hobbies"]
+    ROOT --> PRJ["#projects<br/>Projects"]
+    ROOT --> PLN["#plans<br/>Plans"]
+    ROOT --> CON["#contact<br/>E-mail, GitHub, form"]
+    ROOT --> PRV["#privacy<br/>Privacy statement"]
+    E404["404.html<br/>(any unknown URL)"] -.-> ROOT
+    PRJ -. external, HTTPS .-> GH["github.com/bagdat-mp4"]

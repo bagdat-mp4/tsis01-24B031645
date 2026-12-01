@@ -1,0 +1,30 @@
+@startuml usecase
+title Use-case diagram — personal website
+left to right direction
+actor Visitor
+actor "Recruiter / Teacher" as R
+actor "Site owner (Bagdat)" as O
+R --|> Visitor
+rectangle "Personal website" {
+  usecase "Switch language\n(KK / RU / EN)" as UC1
+  usecase "Read introduction" as UC2
+  usecase "View education\nand subjects" as UC3
+  usecase "View achievements\nand activities" as UC4
+  usecase "Open projects" as UC5
+  usecase "Send message via\ncontact form" as UC6
+  usecase "Validate form input" as UC7
+  usecase "Read privacy statement" as UC8
+  usecase "Update content\n(language files)" as UC9
+  usecase "Deploy to InfinityFree" as UC10
+}
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC5
+Visitor --> UC6
+Visitor --> UC8
+UC6 ..> UC7 : <<include>>
+O --> UC9
+O --> UC10
+@enduml
