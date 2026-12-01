@@ -2,11 +2,71 @@
 
 ## Content inventory (kk, ru, en)
 
+All texts live in `src/js/lang/kk.js`, `src/js/lang/ru.js`, `src/js/lang/en.js`. Every key exists in all three files (checked by the test T-05 in [tests.csv](tests.csv)).
+
+| Block (`data-section`) | Content | kk | ru | en | Source / owner |
+| --- | --- | --- | --- | --- | --- |
+| Navigation, buttons, form labels, validation messages, title, meta description | UI text | ✓ | ✓ | ✓ | written by me with AI help, reviewed by me |
+| intro | Name, role, short introduction | ✓ | ✓ | ✓ | me |
+| education | KBTU, Information Systems, 3rd year (2024 – now); School No. 15, Talgar district, Almaty region | ✓ | ✓ | ✓ | me |
+| subjects | 10 completed courses + 4 current courses (code, name, description) | ✓ | ✓ | ✓ | course list from my KBTU study plan; descriptions written by me (no grades) |
+| activities | Hobbies (running, football, films), Decentrathon 6.0, HackerRank SQL (Basic), Cisco Data Analytics, IBM Data Fundamentals | ✓ | ✓ | ✓ | me; facts checked against my certificates (not published) |
+| projects | KitAi (Decentrathon 6.0), this website | ✓ | ✓ | ✓ | me |
+| plans | Study and career plans | ✓ | ✓ | ✓ | me |
+| contact | E-mail, GitHub, contact form | ✓ | ✓ | ✓ | me |
+| privacy | Privacy statement | ✓ | ✓ | ✓ | me |
+| 404 page | Error text and link home | ✓ | ✓ | ✓ | me |
+
+### Visual and external items
+
+| Item | Source | Owner | License |
+| --- | --- | --- | --- |
+| Animated gradient background (WebGL shader) | written for this project | me | project license (MIT) |
+| "BA" logo (inline SVG) | written for this project | me | project license (MIT) |
+| Icons (GitHub, mail, arrow, menu) | hand-written inline SVG paths, simple geometric shapes | me | project license (MIT) |
+| Fonts Unbounded, Manrope, JetBrains Mono | Google Fonts (fonts.googleapis.com, HTTPS) | font authors | SIL Open Font License 1.1 |
+| Profile photo | will be added later by me | me | own photo |
+
+Full list: [LICENSES.md](../LICENSES.md).
+
 ## Public / private / omitted
+
+| Personal detail | Decision | Reason |
+| --- | --- | --- |
+| Full name (Bagdat Amantay / Бағдат Амантай) | public | needed to identify the site owner |
+| University, major, year | public | required content |
+| Previous school (No. 15, Talgar district) | public | required content; only school number and district, no address |
+| Completed course names | public | required content |
+| Grades, GPA, transcript | omitted | forbidden by assignment rules |
+| Student ID | private | used only in the repository name and the submission form, not shown on the site |
+| E-mail address | public | chosen contact method |
+| Phone number | omitted | forbidden; not needed |
+| Home address, date of birth | omitted | not needed, privacy risk |
+| Certificates (images, credential IDs, QR codes) | omitted | documents are not published; achievements are described in text only |
+| Hackathon team members' names | omitted | no permission from teammates; only the team name "KitAi" is mentioned |
+| Hobbies | public | required content |
+| Profile photo | public (planned) | my own photo, added by me later |
+| Hosting / GitHub passwords | private | never committed, never submitted |
 
 ## Permissions
 
+- No other person's name, photo or personal information is published.
+- The team name "KitAi" and the shared hackathon result are mentioned. If a teammate objects, the result line will be removed.
+- Organizer names (Decentrathon, HackerRank, Cisco, IBM) are mentioned as plain text only; their logos are **not** used.
+
 ## Risk assessment: oversharing, copyright, false claims, bias, account security
+
+| Risk | What could go wrong | Control |
+| --- | --- | --- |
+| Oversharing | Publishing phone, address, ID or documents that enable identity theft or spam | Classification table above; NFR-04; test T-13 searches the built site for digits that look like a phone number and for the Student ID |
+| Copyright | Using logos, photos or templates I have no right to | Only my own SVG/shader, OFL fonts; every reused item listed in LICENSES.md; no company logos |
+| False claims | AI writes "winner", "expert", inflated numbers | Every claim checked against my certificate or course list; hackathon described as "participant / team captain" with the exact numbers from our submission |
+| Bias in generated text | AI uses stereotypes or overly promotional tone, or a lower-quality Kazakh translation | I re-read all three languages; Kazakh text reviewed by me as a native speaker |
+| Account security | Leaking hosting / GitHub credentials through the public repo | `.gitignore` for `.env`, no credentials in files or commits, 2FA on GitHub, unique InfinityFree password, `git log -p` checked before tagging |
+| Spam to my e-mail | E-mail address scraped from the page | Address assembled in JavaScript from parts, not written as plain text in HTML; contact form uses mailto, nothing is stored on the server |
 
 ## Contact method
 
+- **E-mail** (assembled by JavaScript, link `mailto:`) and **GitHub profile** link.
+- **Contact form**: validates name, e-mail and message in the browser, then opens the visitor's own mail application with a pre-filled letter. No data is sent to or stored on my server, so no personal data of visitors is collected.
+- No phone number, no messenger number.

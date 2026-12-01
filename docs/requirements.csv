@@ -1,1 +1,42 @@
 id,type,parent,text,priority,iteration
+FR-01,FR,,"Visitor can switch language between Kazakh, Russian and English with buttons on every main page",high,1
+FR-02,FR,,"Switching language updates all visible text, html lang attribute, page title and meta description, and the choice is remembered",high,1
+FR-03,FR,,"Intro section shows name, role and a short introduction",high,1
+FR-04,FR,,"Education section shows KBTU, major (Information Systems), year of study and previous school",high,1
+FR-05,FR,,"Subjects section lists completed KBTU courses with code, name and short accurate description",high,1
+FR-06,FR,,"Activities section shows hobbies, achievements (hackathon, certificates) and extracurricular activities",high,1
+FR-07,FR,,"Projects section shows projects with links only where they are safe to publish",high,1
+FR-08,FR,,"Plans section describes future study and career plans",medium,1
+FR-09,FR,,"Contact section shows e-mail and GitHub links and a contact form with client-side validation that prepares an e-mail",high,2
+FR-10,FR,,"Privacy section states what data is published and what is not collected",high,1
+FR-11,FR,,"Sticky navigation links to every section; on small screens it collapses into a menu button",high,1
+FR-12,FR,,"Unknown URLs show a custom 404 page in three languages with a link to the home page",low,2
+NFR-01,NFR,,"Layout works from 375 px to 1440 px wide with no horizontal scrolling",high,1
+NFR-02,NFR,,"Accessibility: WCAG 2.1 AA text contrast, keyboard access, visible focus, alt text, skip link, prefers-reduced-motion respected",high,2
+NFR-03,NFR,,"Usability: language changes in one click and the active language button is visibly highlighted",medium,1
+NFR-04,NFR,,"Privacy: no phone number, home address, grades, documents, certificate IDs or private photos are published",high,1
+NFR-05,NFR,,"Security: all pages and assets over HTTPS, no secrets in repository, form input validated and length-limited, security headers set",high,2
+NFR-06,NFR,,"Performance: Lighthouse mobile performance score at least 80; page without web fonts under 500 KB; animation pauses when tab is hidden",medium,2
+NFR-07,NFR,,"Maintainability: all text lives in separate language files (kk, ru, en); no build step; code commented",medium,1
+NFR-08,NFR,,"Compatibility: works in the latest Chrome, Safari and Firefox on desktop and mobile; falls back to CSS gradient without WebGL",medium,2
+US-01,US,FR-01,As a Kazakh-speaking visitor I want to read the whole site in Kazakh,high,1
+US-02,US,FR-02,As a returning visitor I want the site to remember the language I chose,medium,1
+US-03,US,FR-04,As a recruiter I want to jump straight to education and achievements,high,1
+US-04,US,FR-11,As a mobile visitor I want a usable menu and no sideways scrolling,high,1
+US-05,US,FR-05,As a teacher I want to see my completed subjects with real descriptions,high,1
+US-06,US,FR-09,As a visitor I want to contact Bagdat easily and get clear errors if I fill the form wrong,high,2
+US-07,US,NFR-02,As a keyboard user I want to reach and see focus on every link and button,medium,2
+US-08,US,NFR-02,As a visitor sensitive to motion I want animations to be turned off,medium,2
+US-09,US,FR-12,As a visitor who followed a broken link I want a clear way back home,low,2
+AC-01,AC,US-01,"Given the home page in any language, When I press KK, Then all section headings, navigation, buttons and texts are in Kazakh",high,1
+AC-02,AC,US-01,"Given I pressed KK, When I inspect the page, Then html lang is kk and the page title is in Kazakh",high,1
+AC-03,AC,US-02,"Given I selected RU, When I reload the page, Then the page opens in Russian",medium,1
+AC-04,AC,US-03,"Given the home page, When I click Education in the navigation, Then the page scrolls to the section with KBTU, major and previous school",high,1
+AC-05,AC,US-03,"Given the activities section, When I read it, Then Decentrathon 6.0 and three certificates are listed with dates and without certificate images or IDs",high,1
+AC-06,AC,US-04,"Given a 375 px wide screen, When I open the menu button, Then all section links and KK/RU/EN buttons are visible and the page has no horizontal scroll",high,1
+AC-07,AC,US-05,"Given the subjects section, When I switch between KK, RU and EN, Then every subject shows its code, name and description in that language",high,1
+AC-08,AC,US-06,"Given the contact form with an empty or invalid e-mail, When I press Send, Then an error message in the current language appears next to the field",high,2
+AC-09,AC,US-06,"Given the form is filled correctly, When I press Send, Then my mail app opens with the subject and message pre-filled",high,2
+AC-10,AC,US-07,"Given only a keyboard, When I press Tab from the top, Then the first stop is the skip link and every control shows a visible focus ring",medium,2
+AC-11,AC,US-08,"Given prefers-reduced-motion is on, When I open the site, Then the background is static and all content is visible without animation",medium,2
+AC-12,AC,US-09,"Given an unknown URL on the site, When it opens, Then a 404 page with a link to the home page is shown in the chosen language",low,2
