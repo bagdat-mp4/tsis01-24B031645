@@ -1,2 +1,4 @@
-Repository: https://github.com/
-Vibe platform project: https://
+Repository: https://github.com/bagdat-mp4/tsis01-24B031645
+Release tag: v1.0
+Vibe platform: Claude Code (Claude desktop app, Code tab), model Claude Opus 5.5 — agentic coding directly in this repository; there is no separate hosted vibe-platform project. The full AI conversation evidence is in ai/exchange-NN.md and submission/03_AI_Evidence.pdf.
+Vibe platform project: https://github.com/bagdat-mp4/tsis01-24B031645
