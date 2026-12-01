@@ -1,0 +1,31 @@
+W3C Nu HTML validator (https://validator.w3.org/nu/), 2026-12-01T11:35Z
+== src/index.html
+errors: 0 | warnings: 7
+   info warning line 18 - Resource violates Content Security Policy (meta tag): external stylesheet “css/style.css?v=2” blocked by “style-src” directive.
+   info warning line 19 - Resource violates Content Security Policy (meta tag): external script “js/lang/kk.js?v=2” blocked by “script-src” directive.
+   info warning line 20 - Resource violates Content Security Policy (meta tag): external script “js/lang/ru.js?v=2” blocked by “script-src” directive.
+   info warning line 21 - Resource violates Content Security Policy (meta tag): external script “js/lang/en.js?v=2” blocked by “script-src” directive.
+   info warning line 22 - Resource violates Content Security Policy (meta tag): external script “js/i18n.js?v=2” blocked by “script-src” directive.
+   info warning line 23 - Resource violates Content Security Policy (meta tag): external script “js/background.js?v=2” blocked by “script-src” directive.
+   info warning line 24 - Resource violates Content Security Policy (meta tag): external script “js/main.js?v=2” blocked by “script-src” directive.
+== src/404.html
+errors: 0 | warnings: 6
+   info warning line 16 - Resource violates Content Security Policy (meta tag): external stylesheet “/css/style.css?v=2” blocked by “style-src” directive.
+   info warning line 17 - Resource violates Content Security Policy (meta tag): external script “/js/lang/kk.js?v=2” blocked by “script-src” directive.
+   info warning line 18 - Resource violates Content Security Policy (meta tag): external script “/js/lang/ru.js?v=2” blocked by “script-src” directive.
+   info warning line 19 - Resource violates Content Security Policy (meta tag): external script “/js/lang/en.js?v=2” blocked by “script-src” directive.
+   info warning line 20 - Resource violates Content Security Policy (meta tag): external script “/js/i18n.js?v=2” blocked by “script-src” directive.
+   info warning line 21 - Resource violates Content Security Policy (meta tag): external script “/js/background.js?v=2” blocked by “script-src” directive.
+
+Note: all warnings are 'Resource violates Content Security Policy': the validator checks a POSTed file without the site origin, so 'self' does not match. In the real browser all these files load with status 200 (see browser-check outputs).
+
+W3C CSS validator (https://jigsaw.w3.org/css-validator/), profile css3svg
+errors: 0 | warnings: 22
+
+External links (HTTP status after redirects):
+  200  https://github.com/bagdat-mp4
+  200  https://github.com/bagdat-mp4/tsis01-24B031645
+  200  https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap
+
+Font subsets served by Google Fonts for Kazakh letters (cyrillic-ext):
+   2 /* cyrillic-ext */

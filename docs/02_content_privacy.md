@@ -38,7 +38,7 @@ Full list: [LICENSES.md](../LICENSES.md).
 | Previous school (No. 15, Talgar district) | public | required content; only school number and district, no address |
 | Completed course names | public | required content |
 | Grades, GPA, transcript | omitted | forbidden by assignment rules |
-| Student ID | private | used only in the repository name and the submission form, not shown on the site |
+| Student ID | private (visible only inside the repository URL) | not shown as text on the site; the course requires the public repository name `tsis01-<StudentID>`, so it appears inside the GitHub link of the "This website" project (found by check S-06, defect D-06) |
 | E-mail address | public | chosen contact method |
 | Phone number | omitted | forbidden; not needed |
 | Home address, date of birth | omitted | not needed, privacy risk |

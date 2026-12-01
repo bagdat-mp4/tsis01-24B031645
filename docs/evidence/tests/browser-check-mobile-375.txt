@@ -1,0 +1,59 @@
+Output of tests/browser-check.js — local preview, built-in Chromium browser, mobile emulation (Pixel 8 user agent)
+date: 2026-12-01T11:33:31.694Z
+page: http://localhost:8080/
+viewport: 375x812
+userAgent: Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36
+css: http://localhost:8080/css/style.css?v=2
+result: 46/46 passed
+PASS  AC-01  all data-i18n texts in kk
+PASS  AC-01  no English left in kk
+PASS  AC-02  <html lang> = kk
+PASS  AC-02  <title> in kk  (Бағдат Амантай — «Ақпараттық жүйелер» студенті, ҚБТУ)
+PASS  AC-02  meta description in kk
+PASS  NFR-03 active button marked (kk)
+PASS  AC-03  choice saved in localStorage (kk)
+PASS  AC-03  URL has ?lang=kk
+PASS  AC-07  16 subjects with code, name, description in kk
+PASS  AC-08  invalid e-mail error in kk, next to field  (Дұрыс e-mail мекенжайын енгізіңіз, мысалы name@example.com.)
+PASS  AC-08  empty name / message errors in kk
+PASS  AC-01  all data-i18n texts in ru
+PASS  AC-01  no English left in ru
+PASS  AC-02  <html lang> = ru
+PASS  AC-02  <title> in ru  (Багдат Амантай — студент «Информационных систем», КБТУ)
+PASS  AC-02  meta description in ru
+PASS  NFR-03 active button marked (ru)
+PASS  AC-03  choice saved in localStorage (ru)
+PASS  AC-03  URL has ?lang=ru
+PASS  AC-07  16 subjects with code, name, description in ru
+PASS  AC-08  invalid e-mail error in ru, next to field  (Введите корректный e-mail, например name@example.com.)
+PASS  AC-08  empty name / message errors in ru
+PASS  AC-01  all data-i18n texts in en
+PASS  AC-02  <html lang> = en
+PASS  AC-02  <title> in en
+PASS  AC-02  meta description in en
+PASS  NFR-03 active button marked (en)
+PASS  AC-03  choice saved in localStorage (en)
+PASS  AC-03  URL has ?lang=en
+PASS  AC-07  16 subjects with code, name, description in en
+PASS  AC-08  invalid e-mail error in en, next to field
+PASS  AC-08  empty name / message errors in en
+PASS  FR-05  filter 'Now studying' shows 4 current subjects
+PASS  AC-04  nav 'Education' scrolls to the section  (section top = 92 px)
+PASS  AC-04  education shows KBTU, Information Systems, School No. 15
+PASS  AC-05  4 achievements, Decentrathon first, with dates
+PASS  AC-05  no images / certificate IDs in activities
+PASS  AC-06  no horizontal scroll at 375px  (scrollWidth 375)
+PASS  AC-06  menu opens: 7 links + KK/RU/EN visible
+PASS  AC-06  menu button has aria-expanded=true
+PASS  AC-06  Esc closes the menu
+PASS  -      all 8 data-section blocks present
+PASS  NFR-02 every <img> has alt
+PASS  NFR-02 all buttons/links ≥ 44 px high (touch targets)
+PASS  NFR-05 no insecure http:// resources loaded
+PASS  FR-09  e-mail link assembled (mailto:)
+
+Earlier runs of the same day (kept for honesty):
+- run 1: 45/46 — AC-04 FAIL (section top = -9136 px): the test clicked the link while a smooth scroll started by
+  the previous step was still running; fixed in the TEST (wait for scroll to stop, scroll-behavior auto). Site unchanged.
+- run 2: 45/46 — AC-06 "menu opens" FAIL: test checked visibility 350 ms after the click, exactly when the 250 ms
+  fade-in finished in a slow embedded tab; measured visible at 350/600/1000 ms; test wait raised to 700 ms. Site unchanged.
