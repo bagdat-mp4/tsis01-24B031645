@@ -1,0 +1,17 @@
+{
+  "student_id": "24B031645",
+  "full_name": "Amantay Bagdat",
+  "group": "Thu, 14 - 17",
+  "site_url": "https://",
+  "repo_url": "https://github.com/bagdat-mp4/tsis01-24B031645",
+  "release_tag": "v1.0",
+  "vibe_platform": "Claude Code (desktop app), model Claude Opus 5.5",
+  "vibe_project_url": "",
+  "languages": [
+    "kk",
+    "ru",
+    "en"
+  ],
+  "has_auth": false,
+  "known_limitations": []
+}
