@@ -78,9 +78,18 @@ for (const l of ["kk", "ru"]) {
 }
 const empty = ["kk", "ru", "en"].flatMap((l) => Object.entries(I[l]).filter(([, v]) => typeof v === "string" && !v.trim()).map(([k]) => `${l}:${k}`));
 check("S-05", "no empty translation strings", empty.length === 0, empty.join(","));
-const usedKeys = [...index.matchAll(/data-i18n="([^"]+)"/g), ...index.matchAll(/data-i18n-attr="[^"]*?:([^";]+)"/g)].map((m) => m[1]);
-const unknown = [...new Set(usedKeys)].filter((k) => !(k in I.en));
-check("S-05", "every data-i18n key used in index.html exists", unknown.length === 0, unknown.join(","));
+// R-20: collect keys from every HTML page; data-i18n-attr may hold several "attr:key" pairs; data-title-key too
+const usedKeys = htmlFiles.flatMap((f) => {
+  const h = readFileSync(f, "utf8");
+  return [
+    ...[...h.matchAll(/data-i18n="([^"]+)"/g)].map((m) => m[1]),
+    ...[...h.matchAll(/data-i18n-attr="([^"]+)"/g)].flatMap((m) => m[1].split(";").map((pair) => pair.split(":")[1].trim())),
+    ...[...h.matchAll(/data-title-key="([^"]+)"/g)].map((m) => m[1]),
+  ];
+});
+const jsKeys = [...readFileSync(join(SRC, "js/main.js"), "utf8").matchAll(/I18n\.t\("([a-z0-9.]+)"\)|(?:setStatus|showError)\([^,)]*?"([a-z0-9.]+)"/gi)].map((m) => m[1] || m[2]);
+const unknown = [...new Set([...usedKeys, ...jsKeys])].filter((k) => !(k in I.en));
+check("S-05", `every key used in HTML pages and main.js exists (${new Set([...usedKeys, ...jsKeys]).size} keys)`, unknown.length === 0, unknown.join(","));
 // strings identical in all languages are allowed only for brand names / formats
 const same = base.filter((k) => typeof I.en[k] === "string" && I.en[k] === I.kk[k] && I.en[k] === I.ru[k]);
 check("S-05", "untranslated strings only from allow-list", same.every((k) => ["con.email", "con.github", "con.mailPh"].includes(k)), same.join(","));
@@ -94,7 +103,8 @@ const idOutsideRepoUrl = allSrc.replaceAll("github.com/bagdat-mp4/tsis01-24B0316
 check("S-06", "Student ID not shown on the site (only inside the required repository URL)", !idOutsideRepoUrl);
 check("S-06", "certificate credential IDs not published", !/9D5CD791FF0F|584a8e75|XKBEE01T/i.test(allSrc));
 check("S-06", "no GPA / grade wording", !/\bGPA\b|\bgrade:|оценка:/i.test(allSrc));
-check("S-06", "e-mail not written as plain text in HTML", !/amantabagdat9@gmail\.com/.test(htmlFiles.map((f) => readFileSync(f, "utf8")).join()));
+// Note (R-19): this only stops naive HTML scrapers; the address is public by the owner's decision and is assembled in main.js.
+check("S-06", "e-mail not written as plain text in HTML or language files", !/amantabagdat9@gmail\.com/.test(textFiles.filter((f) => !f.endsWith("main.js")).map((f) => readFileSync(f, "utf8")).join()));
 
 // ---- S-07 security: CSP, no inline scripts/styles, no secrets in git history (NFR-05)
 for (const f of htmlFiles) {
@@ -103,16 +113,23 @@ for (const f of htmlFiles) {
   check("S-07", `${f}: no inline <script> code`, !/<script(?![^>]*\bsrc=)[^>]*>/.test(h));
   check("S-07", `${f}: no inline style attributes`, !/\sstyle="/.test(h));
 }
-check("S-07", "external links opened in new tab use rel=noopener", !/target="_blank"(?![^>]*rel="noopener)/.test(index));
+check("S-07", "external links opened in new tab use rel=noopener (all pages)", htmlFiles.every((f) => !/target="_blank"(?![^>]*rel="noopener)/.test(readFileSync(f, "utf8"))));
+const csps = htmlFiles.map((f) => (readFileSync(f, "utf8").match(/http-equiv="Content-Security-Policy" content="([^"]+)"/) || [])[1]);
+check("S-07", "CSP meta is identical on all pages (R-17)", csps.every((c) => c && c === csps[0]));
 let history = "";
 try { history = execSync("git log -p --all", { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 }); } catch { /* not a git repo */ }
 const secretRe = /(ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|password\s*[:=]\s*["'][^"']{4,})/i;
 check("S-07", "no tokens, keys or passwords in the whole git history", history && !secretRe.test(history));
 const ht = readFileSync(join(SRC, ".htaccess"), "utf8");
-check("S-07", ".htaccess: HTTPS redirect, 404 page, nosniff", /RewriteRule \^ https:/.test(ht) && /ErrorDocument 404/.test(ht) && /nosniff/.test(ht));
+check("S-07", ".htaccess: HTTPS redirect, 404 page, nosniff, CSP header with frame-ancestors", /RewriteRule \^ https:/.test(ht) && /ErrorDocument 404/.test(ht) && /nosniff/.test(ht) && /Content-Security-Policy ".*frame-ancestors 'none'"/.test(ht));
+check("S-07", "contact form cannot submit natively without JS (hidden, method=post) (R-11)", /<form[^>]*id="contact-form"[^>]*method="post"[^>]*hidden/.test(index));
 
 // ---- S-08 accessibility basics in markup (NFR-02)
 check("S-08", "skip link is the first focusable element", /<body[^>]*>\s*<a class="skip-link" href="#main"/.test(index));
+check("S-08", "boot.js loads before deferred scripts on every page, CSS hides content only under .js (R-01)",
+  htmlFiles.every((f) => /<script src="\/?js\/boot\.js[^"]*"><\/script>/.test(readFileSync(f, "utf8"))) &&
+  !/^\.reveal\s*\{[^}]*opacity:\s*0/m.test(readFileSync(join(SRC, "css/style.css"), "utf8")));
+check("S-08", "no role=alert on field errors; subject grid is not a live region (R-07, R-10)", !/role="alert"/.test(index) && !/id="subject-grid"[^>]*aria-live/.test(index));
 const fields = ["f-name", "f-mail", "f-msg"];
 check("S-08", "every form field has a <label for>", fields.every((id) => index.includes(`<label for="${id}"`)));
 check("S-08", "CSS honours prefers-reduced-motion", /@media \(prefers-reduced-motion: reduce\)/.test(readFileSync(join(SRC, "css/style.css"), "utf8")));
