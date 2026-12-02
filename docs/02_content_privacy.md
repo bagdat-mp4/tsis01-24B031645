@@ -58,7 +58,7 @@ Full list: [LICENSES.md](../LICENSES.md).
 - The team name "KitAi" and the shared hackathon result are mentioned. If a teammate objects, the result line will be removed.
 - Organizer names (Decentrathon, HackerRank, Cisco, IBM) are mentioned as plain text only; their logos are **not** used.
 - The KBTU logo is shown next to my university (added 2026-12-02 at my request). It is KBTU's trademark, used only to identify where I study; source and owner are recorded in LICENSES.md.
-- Hobby photos show only my own hands, feet, watch and ball — no other people. A photo from a film set that I sent was **not** published yet because other crew members are visible and the production's permission is not confirmed.
+- Hobby photos show only my own hands, feet, watch and ball — no other people. A photo from a film set was **omitted** (my decision, 2026-12-02): other crew members are visible and the production's permission is not confirmed. It was never added to the repository.
 
 ## Risk assessment: oversharing, copyright, false claims, bias, account security
 
