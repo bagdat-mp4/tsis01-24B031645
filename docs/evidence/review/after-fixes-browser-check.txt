@@ -22,3 +22,14 @@ Separate checks in the same session:
 - R-04 verified on the live site before the fix: cookie names = ["__test"], third-party host = fonts.googleapis.com.
 - R-02 verified on the live site before the fix at 870 px: RU logo 0 px, EN button right edge 880 px > 870 px;
   KK logo 9 px and "Басты бет" wrapped (screenshot r02-header-870-ru-before.png).
+
+Deployed-site re-test after redeploy (2026-12-02, https://bagdat.freedev.app, assets v=5):
+- tests/browser-check.js: 53/53 at 375 px, 53/53 at 870 px, 50/50 at 1280 px.
+- Response headers on "/", "/404.html" and "/no-such-page" (status 404): Content-Security-Policy with frame-ancestors 'none',
+  X-Frame-Options DENY, X-Content-Type-Options nosniff; CSS: Cache-Control max-age=31536000; HTML: no-cache.
+- No "Content Security Policy" errors in the console.
+- Test mistake found and corrected on the way (TD-03): my first header check after redeploy showed all headers = null.
+  The fetch responses were InfinityFree's 845-byte anti-bot page (slowAES), not the site, because the __test cookie had
+  expired. I wrongly concluded that the new CSP line broke the header block and removed it; after reloading the page
+  (fresh cookie) and checking that the response body is the real page, the headers were present. The CSP line was put back
+  and verified. Rule for the future: a header check must first confirm the body contains data-title-key.

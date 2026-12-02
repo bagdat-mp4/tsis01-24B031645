@@ -34,7 +34,7 @@ Every finding was checked before deciding (evidence: [after-fixes-browser-check.
 
 ## Review findings
 
-Summary: **21 accepted, 4 corrected (R-01, R-05, R-08, R-19), 1 rejected (R-23)** — 26 findings. Code fixes: commit `53b9f5c` (site) and `6d4fba0` (tests). Re-test after the fixes: static checks 46/46; browser check 53/53 at 375, 768, 870, 910 px and 50/50 at 1024, 1280 px; live site re-test after redeploy in [06_deployment.md](06_deployment.md).
+Summary: **21 accepted, 4 corrected (R-01, R-05, R-08, R-19), 1 rejected (R-23)** — 26 findings. Code fixes: commit `53b9f5c` (site) and `6d4fba0` (tests). Re-test after the fixes: static checks 46/46; browser check 53/53 at 375, 768, 870, 910 px and 50/50 at 1024, 1280 px; live site after redeploy: 53/53 at 375 and 870 px, 50/50 at 1280 px, CSP header served (T-40, T-41).
 
 | ID | Suggestion | Decision | Reason | Evidence (commit, file, test) |
 | --- | --- | --- | --- | --- |
@@ -54,7 +54,7 @@ Summary: **21 accepted, 4 corrected (R-01, R-05, R-08, R-19), 1 rejected (R-23)*
 | R-14 | Logo 36 px, footer link 23 px, nav links 43.5 px < project rule 44 px; test selector too narrow | accepted | Measured | `53b9f5c` style.css; `6d4fba0` touch-target selector extended; browser check PASS |
 | R-15 | Metric numbers repeated in the labels; decimal point vs comma in RU/KK | accepted | Checked: "1.6×" next to "в 1,6× быстрее" | `53b9f5c` labels without numbers, `toLocaleString(I18n.lang…)`, big numbers `aria-hidden` + screen-reader text |
 | R-16 | Dead code (`.count data-to`, `@keyframes shine`, `counter-reset`, `.no-js`, `sub.done`) and magic numbers | accepted | Each item confirmed by grep | `53b9f5c` removed; named constants at the top of main.js |
-| R-17 | CSP only in meta tags and different on the two pages; send one CSP from `.htaccess` with `frame-ancestors` | accepted | 404.html lacked `form-action`/`connect-src` | `53b9f5c` .htaccess `Content-Security-Policy`, identical meta tags; static check "CSP identical on all pages" |
+| R-17 | CSP only in meta tags and different on the two pages; send one CSP from `.htaccess` with `frame-ancestors` | accepted | 404.html lacked `form-action`/`connect-src` | `53b9f5c` .htaccess `Content-Security-Policy`, identical meta tags; static check "CSP identical on all pages"; verified on the live site (T-40) |
 | R-18 | 404 logo goes home but is labelled "back to top" | accepted | Correct | `53b9f5c` key `logo.home` |
 | R-19 | "E-mail assembled in JS" is overstated; address also in two Markdown evidence files; S-06 scans only HTML | corrected | Accepted the honest rewording and the wider check (HTML + language files). Rejected the optional redaction of the evidence files: they must contain the **exact** prompt (T4/T7), and the address is public by my own decision | docs/02_content_privacy.md; `6d4fba0` static-check S-06 |
 | R-20 | Test gaps: 404 keys not checked, multi-pair `data-i18n-attr`, `noopener` only on index, state not restored, hard-coded 860 px / 7 links, no widths between 375 and 1280 | accepted | All confirmed; the improved test immediately found a new defect D-08 (horizontal scroll at 1024 px caused by the rotating orbit), fixed with `overflow-x: clip` | `6d4fba0` tests/*; [after-fixes-browser-check.txt](evidence/review/after-fixes-browser-check.txt) |
@@ -70,6 +70,8 @@ Summary: **21 accepted, 4 corrected (R-01, R-05, R-08, R-19), 1 rejected (R-23)*
 No `innerHTML`; safe `mailto:` construction; CSP-compliant (no inline code); `https://` + `rel="noopener noreferrer"`; `.htaccess` redirect/404/headers; identical key sets in kk/ru/en; semantic landmarks and heading order; skip link and focus outline; reduced-motion handling; WebGL fallback; no private data. I agree with this list after checking it.
 
 ## Lessons
+
+- My own verification can be wrong too: after the redeploy a header check showed no headers at all, because the request hit InfinityFree's anti-bot page. I first blamed the new CSP line, then re-tested properly and put it back (TD-03 in tests.csv T-40).
 
 - The review was most valuable for things my own tests could not see: widths between 375 and 1280 px (R-02), keyboard focus after Esc (R-06), and privacy statements that were not true (R-04).
 - Two of the reviewer's concrete fixes were themselves wrong (R-01 fallback, R-05 colour) — they were only caught because I measured instead of copying the suggestion.

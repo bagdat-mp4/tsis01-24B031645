@@ -54,10 +54,13 @@ Full output: [evidence/deploy/live-browser-check.txt](evidence/deploy/live-brows
 | Security headers from `.htaccess` present (nosniff, X-Frame-Options, Referrer-Policy, Permissions-Policy) | PASS |
 | Unknown URL → our 404 page with status 404, in the saved language | PASS |
 | All assets load, no `http://` resources, web fonts loaded, Kazakh/Cyrillic characters correct | PASS |
+| Redeploy after the agentic review (assets v=5): browser check 53/53 (375, 870 px), 50/50 (1280 px); CSP header + caching headers served | PASS (T-40, T-41) |
 | Lighthouse (mobile) | not run yet |
 | Real phone + Safari/Firefox, test by another person | planned (M-01 … M-07 in 04_testing.md) |
 
 ## Hosting limitations
+
+- **Header checks need a fresh anti-bot cookie:** when the `__test` cookie expires, `fetch()` and non-browser clients receive InfinityFree's 845-byte challenge page without our headers. Always reload the page and confirm the response body is the real page before judging headers (lesson from TD-03).
 
 - **Anti-bot JavaScript check:** InfinityFree serves a small JavaScript challenge before the site; the first visit is redirected with `?i=1`. Browsers pass it automatically, but `curl` and some bots/crawlers only see the challenge page (an automated checker that does not run JavaScript may fail).
 - **No uptime guarantee** and daily resource limits on the free plan; the DNS of a new subdomain can take up to 72 hours to reach every network.
