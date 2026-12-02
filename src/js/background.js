@@ -71,9 +71,10 @@
   var uMouse = gl.getUniformLocation(prog, "uMouse");
 
   var SCALE = 0.35; // render at 35 % resolution; the blur of the gradient hides it
+  var FRAME_MS = 1000 / 30; // R-08: the gradient moves slowly, 30 fps is enough and halves GPU work
   var mouse = [0.5, 0.5], target = [0.5, 0.5];
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var running = false, start = performance.now(), raf = 0;
+  var running = false, start = performance.now(), raf = 0, lastFrame = 0, lost = false;
 
   function resize() {
     var w = Math.max(1, Math.floor(window.innerWidth * SCALE));
@@ -94,11 +95,12 @@
   }
 
   function loop(now) {
-    draw(now);
+    if (now - lastFrame >= FRAME_MS) { lastFrame = now; draw(now); }
     raf = running ? requestAnimationFrame(loop) : 0;
   }
 
   function update() {
+    if (lost) return;
     var shouldRun = !document.hidden && !reduce.matches;
     if (shouldRun && !running) { running = true; raf = requestAnimationFrame(loop); }
     if (!shouldRun) { running = false; cancelAnimationFrame(raf); draw(performance.now()); }
@@ -110,6 +112,14 @@
     target[1] = 1 - e.clientY / window.innerHeight;
   }, { passive: true });
   document.addEventListener("visibilitychange", update);
+  // R-21: if the GPU drops the context, stop drawing and show the CSS gradient again
+  canvas.addEventListener("webglcontextlost", function (e) {
+    e.preventDefault();
+    lost = true;
+    running = false;
+    cancelAnimationFrame(raf);
+    canvas.parentElement.classList.remove("webgl-ready");
+  });
   if (reduce.addEventListener) reduce.addEventListener("change", update);
 
   resize();

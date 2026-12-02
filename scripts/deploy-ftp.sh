@@ -3,14 +3,12 @@
 # Usage:  ./scripts/deploy-ftp.sh
 # The FTP username and password are asked interactively and are never stored in the repository,
 # in shell history or in the process list (they are passed to curl through a temporary netrc stream).
-# Set PLAIN_FTP=1 only if the server refuses TLS.
 set -euo pipefail
 
 HOST="${FTP_HOST:-ftpupload.net}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/src"
-TLS_FLAG="--ssl-reqd"
-[ "${PLAIN_FTP:-0}" = "1" ] && TLS_FLAG="--ssl"
+TLS_FLAG="--ssl-reqd"   # TLS is mandatory; no plaintext fallback (review R-26)
 
 read -rp "InfinityFree FTP username (if0_...): " FTP_USER
 read -rsp "InfinityFree FTP password (hidden): " FTP_PASS

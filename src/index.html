@@ -15,13 +15,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;700&family=Unbounded:wght@500;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script src="js/lang/kk.js?v=2" defer></script>
-  <script src="js/lang/ru.js?v=2" defer></script>
-  <script src="js/lang/en.js?v=2" defer></script>
-  <script src="js/i18n.js?v=2" defer></script>
-  <script src="js/background.js?v=2" defer></script>
-  <script src="js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/boot.js?v=5"></script>
+  <script src="js/lang/kk.js?v=5" defer></script>
+  <script src="js/lang/ru.js?v=5" defer></script>
+  <script src="js/lang/en.js?v=5" defer></script>
+  <script src="js/i18n.js?v=5" defer></script>
+  <script src="js/background.js?v=5" defer></script>
+  <script src="js/main.js?v=5" defer></script>
 </head>
 <body data-title-key="meta.title">
   <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -79,8 +80,8 @@
         </div>
         <dl class="stats reveal">
           <div><dt><span data-i18n="intro.stat1n">3rd</span></dt><dd data-i18n="intro.stat1">year at KBTU</dd></div>
-          <div><dt><span class="count" data-to="1">1</span></dt><dd data-i18n="intro.stat2">hackathon</dd></div>
-          <div><dt><span class="count" data-to="3">3</span></dt><dd data-i18n="intro.stat3">certificates</dd></div>
+          <div><dt>1</dt><dd data-i18n="intro.stat2">hackathon</dd></div>
+          <div><dt>3</dt><dd data-i18n="intro.stat3">certificates</dd></div>
         </dl>
       </div>
 
@@ -150,7 +151,8 @@
         <button type="button" class="chip" data-filter="creative" aria-pressed="false" data-i18n="sub.creative">Other</button>
         <button type="button" class="chip" data-filter="current" aria-pressed="false" data-i18n="sub.current">Now studying</button>
       </div>
-      <ul class="subject-grid" id="subject-grid" aria-live="polite"></ul>
+      <p class="visually-hidden" id="sub-status" role="status"></p>
+      <ul class="subject-grid" id="subject-grid"></ul>
     </section>
 
     <!-- ACTIVITIES -->
@@ -196,9 +198,9 @@
           <h3 data-i18n="prj.kitai.name">KitAi — faster QLoRA fine-tuning</h3>
           <p data-i18n="prj.kitai.text">Decentrathon 6.0 task.</p>
           <ul class="metrics">
-            <li><strong class="metric-num" data-to="1.6" data-suffix="×">1.6×</strong><span data-i18n="prj.kitai.r1">1.6× faster training</span></li>
-            <li><strong class="metric-num" data-to="4.1" data-suffix="×">4.1×</strong><span data-i18n="prj.kitai.r2">4.1× less GPU memory</span></li>
-            <li><strong class="metric-num" data-to="10" data-suffix="/10">10/10</strong><span data-i18n="prj.kitai.r3">all 10 jury checks passed</span></li>
+            <li><strong class="metric-num" data-to="1.6" data-suffix="×" aria-hidden="true">1.6×</strong><span class="visually-hidden">1.6×</span><span data-i18n="prj.kitai.r1">1.6× faster training</span></li>
+            <li><strong class="metric-num" data-to="4.1" data-suffix="×" aria-hidden="true">4.1×</strong><span class="visually-hidden">4.1×</span><span data-i18n="prj.kitai.r2">4.1× less GPU memory</span></li>
+            <li><strong class="metric-num" data-to="10" data-suffix="/10" aria-hidden="true">10/10</strong><span class="visually-hidden">10/10</span><span data-i18n="prj.kitai.r3">all 10 jury checks passed</span></li>
           </ul>
           <p class="stack mono"><span data-i18n="prj.stack">Stack</span>: Python · Triton · QLoRA · Qwen2.5-1.5B · Kaggle T4</p>
         </article>
@@ -250,23 +252,23 @@
           </li>
         </ul>
 
-        <form class="contact-form card glass reveal" id="contact-form" novalidate>
+        <form class="contact-form card glass reveal" id="contact-form" method="post" novalidate hidden>
           <h3 data-i18n="con.formTitle">Write a message</h3>
           <div class="field">
             <label for="f-name" data-i18n="con.name">Your name</label>
             <input id="f-name" name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby="f-name-err" data-i18n-attr="placeholder:con.namePh" placeholder="e.g. Aigerim">
-            <p class="field-error" id="f-name-err" role="alert"></p>
+            <p class="field-error" id="f-name-err"></p>
           </div>
           <div class="field">
             <label for="f-mail" data-i18n="con.mail">Your e-mail</label>
             <input id="f-mail" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="f-mail-err" data-i18n-attr="placeholder:con.mailPh" placeholder="name@example.com">
-            <p class="field-error" id="f-mail-err" role="alert"></p>
+            <p class="field-error" id="f-mail-err"></p>
           </div>
           <div class="field">
             <label for="f-msg" data-i18n="con.msg">Message</label>
             <textarea id="f-msg" name="message" rows="5" maxlength="1000" required aria-describedby="f-msg-err f-msg-count" data-i18n-attr="placeholder:con.msgPh" placeholder="Hi Bagdat, …"></textarea>
             <p class="field-hint mono" id="f-msg-count"><span id="msg-count">0</span>/1000 <span data-i18n="con.count">characters</span></p>
-            <p class="field-error" id="f-msg-err" role="alert"></p>
+            <p class="field-error" id="f-msg-err"></p>
           </div>
           <button class="btn btn-primary" type="submit" data-i18n="con.send">Send</button>
           <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
@@ -286,7 +288,7 @@
 
   <footer class="site-footer">
     <p data-i18n="foot.made">Designed and built by Bagdat Amantay with AI assistance, 2026.</p>
-    <a href="#intro" data-i18n="foot.top">Back to top</a>
+    <nav class="foot-links" aria-label="Footer"><a href="#privacy" data-i18n="priv.title">Privacy</a><a href="#intro" data-i18n="foot.top">Back to top</a></nav>
   </footer>
 </body>
 </html>
