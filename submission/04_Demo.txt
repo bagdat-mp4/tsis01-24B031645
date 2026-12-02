@@ -1,4 +1,9 @@
-URL: https://
-Commit: v1.0
-Test credentials: see submission form / not required
+URL: https://bagdat.freedev.app
+Commit: v1.0 (full SHA will be written here after tagging the final commit)
+Test credentials: not required (the site has no login)
 Known limitations:
+- InfinityFree adds a JavaScript anti-bot check: the first visit is redirected with ?i=1; non-browser clients (curl, some crawlers) see a challenge page instead of the site.
+- The contact form opens the visitor's own mail app (mailto:); without a configured mail app the visitor must copy the e-mail address.
+- Kazakh and Russian texts are rendered by JavaScript; without JavaScript the page is readable in English only.
+- Free hosting: no uptime guarantee; daily usage limits of the InfinityFree free plan apply.
+- Profile photo not added yet (an animated BA monogram is shown instead).

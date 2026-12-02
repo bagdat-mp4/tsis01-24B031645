@@ -32,7 +32,7 @@ In scope:
 ## Constraints
 
 - Free tools only: InfinityFree hosting and subdomain, GitHub public repository, no paid AI or vibe-coding subscription.
-- InfinityFree free plan: static files + PHP, no outgoing mail from PHP, upload through File Manager / FTP.
+- InfinityFree free plan: static files + PHP, upload through File Manager / FTP, an anti-bot JavaScript check in front of every site (non-browser clients such as `curl` get a challenge page).
 - No build step: files in `src/` are uploaded to `htdocs` as they are.
 - Deadline: 6 December 2026, 23:59 (UTC+5). Individual work.
 - Public repository: no secrets, phone number, address, grades, documents or private photos.
@@ -107,10 +107,10 @@ Priority: MoSCoW (M = must, S = should, C = could).
 | 2 | Semantic page skeleton with all 8 `data-section` blocks | FR-03…FR-10 | M | 1 | done |
 | 3 | Language engine (kk/ru/en dictionaries, `html lang`, localStorage, `?lang=`) | FR-01, FR-02 | M | 1 | done |
 | 4 | Responsive layout + mobile menu | FR-11, NFR-01 | M | 1 | done |
-| 5 | WebGL gradient background + scroll reveal + reduced motion | NFR-02, NFR-06 | S | 2 | done (local) |
-| 6 | Contact form validation in three languages | FR-09 | M | 2 | done (local) |
-| 7 | 404 page | FR-12 | C | 2 | done (local) |
-| 8 | Deploy to InfinityFree, HTTPS check | T8 | M | 2 | to do |
+| 5 | WebGL gradient background + scroll reveal + reduced motion | NFR-02, NFR-06 | S | 2 | done |
+| 6 | Contact form validation in three languages | FR-09 | M | 2 | done |
+| 7 | 404 page | FR-12 | C | 2 | done |
+| 8 | Deploy to InfinityFree, HTTPS check | T8 | M | 2 | done (2026-12-02) |
 | 9 | Tests (≥ 12), manual test with another person, agentic review fixes | T6, T7 | M | 3 | to do |
 | 10 | Photo (added later by me), final evidence, tag v1.0 | T8 | S | 3 | to do |
 

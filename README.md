@@ -10,7 +10,7 @@
 
 ## Links
 
-- **Website (HTTPS):** _will be added after deployment to InfinityFree_
+- **Website (HTTPS):** https://bagdat.freedev.app
 - **Repository:** https://github.com/bagdat-mp4/tsis01-24B031645
 - **Release:** tag `v1.0`
 - **AI tool:** Claude Code (desktop app), model Claude Opus 5.5

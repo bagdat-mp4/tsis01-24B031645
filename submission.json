@@ -2,16 +2,22 @@
   "student_id": "24B031645",
   "full_name": "Amantay Bagdat",
   "group": "Thu, 14 - 17",
-  "site_url": "https://",
+  "site_url": "https://bagdat.freedev.app",
   "repo_url": "https://github.com/bagdat-mp4/tsis01-24B031645",
   "release_tag": "v1.0",
   "vibe_platform": "Claude Code (desktop app), model Claude Opus 5.5",
-  "vibe_project_url": "",
+  "vibe_project_url": "https://github.com/bagdat-mp4/tsis01-24B031645",
   "languages": [
     "kk",
     "ru",
     "en"
   ],
   "has_auth": false,
-  "known_limitations": []
+  "known_limitations": [
+    "InfinityFree adds a JavaScript anti-bot check: the first visit is redirected with ?i=1 and non-browser clients (curl, some crawlers) see a challenge page instead of the site.",
+    "The contact form opens the visitor's own mail app (mailto:); visitors without a configured mail app must copy the e-mail address.",
+    "Kazakh and Russian texts are rendered by JavaScript; without JavaScript the page is readable in English only.",
+    "Free hosting: no uptime guarantee, daily usage limits of the InfinityFree free plan apply.",
+    "Profile photo not added yet (animated BA monogram is shown instead)."
+  ]
 }

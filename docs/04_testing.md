@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with results: [tests.csv](tests.csv) (22 tests so far: 21 PASS, 1 FAIL that was fixed and re-tested as T-15).
+All executed tests with results: [tests.csv](tests.csv) (28 tests so far: 27 PASS, 1 FAIL that was fixed and re-tested as T-15; T-23…T-28 on the deployed site).
 Raw outputs: [evidence/tests/](evidence/tests/).
 
 ## Requirements traceability
@@ -18,7 +18,7 @@ Raw outputs: [evidence/tests/](evidence/tests/).
 | AC-09 | FR-09 / US-06 mail app opens pre-filled | M-01 (manual, planned) | not run yet |
 | AC-10 | NFR-02 / US-07 keyboard, focus ring | T-10 | PASS |
 | AC-11 | NFR-02 / US-08 reduced motion | M-02 (manual, planned) | not run yet |
-| AC-12 | FR-12 / US-09 404 page | T-11 (local); re-test of `.htaccess` routing on hosting planned | PASS (local) |
+| AC-12 | FR-12 / US-09 404 page | T-11 (local), T-27 (hosted) | PASS |
 
 Non-functional checks without an AC: links T-12, security T-13, privacy T-14/T-15, HTML/CSS validity T-16/T-17, contrast T-18, touch targets T-19, translations T-20, size T-21, browsers T-22.
 
@@ -31,7 +31,7 @@ Non-functional checks without an AC: links T-12, security T-13, privacy T-14/T-1
 | W3C Nu HTML validator | HTML validity of both pages | upload file at https://validator.w3.org/nu/ | 0 errors ([output](evidence/tests/w3c-and-links.txt)) |
 | W3C CSS validator | CSS validity | https://jigsaw.w3.org/css-validator/ | 0 errors |
 | WCAG contrast script | contrast of all text colour pairs | see [contrast.txt](evidence/tests/contrast.txt) | all ≥ 4.5:1 |
-| Lighthouse | performance, accessibility, best practices on the **deployed** site | Chrome DevTools → Lighthouse, mobile | planned after deployment |
+| Lighthouse | performance, accessibility, best practices on the **deployed** site | Chrome DevTools → Lighthouse, mobile | not run yet |
 
 Environment: macOS, built-in Chromium 156 of the Claude desktop app (desktop 1280×800 and Android mobile emulation 375×812), local server `python3 -m http.server`.
 

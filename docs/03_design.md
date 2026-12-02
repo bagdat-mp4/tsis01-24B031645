@@ -85,7 +85,8 @@ Sequence: see [diagrams/sequence-language-switch.mmd](diagrams/sequence-language
 
 ### D-03. Contact form via `mailto:` (instead of PHP `mail()` or a third-party form service)
 - **Chosen:** client-side validation, then the visitor's mail app opens with a pre-filled letter.
-- **Pros:** InfinityFree free plan does not send mail from PHP; no visitor data stored on my server; no third-party service, no API keys in the public repository.
+- **Pros:** no server code to secure (a PHP `mail()` form would need spam protection, rate limiting and server-side validation); no visitor data stored on my server; no third-party service, no API keys in the public repository.
+- **Correction (2026-12-02):** the first version of this document said InfinityFree's free plan cannot send mail from PHP. The plan page seen during deployment lists "PHP mail() support", so that claim was wrong and was removed; the decision stays the same for the reasons above.
 - **Cons:** the visitor needs a configured mail app; I cannot see messages that were not actually sent.
 
 ### D-04. Fonts with Kazakh Cyrillic support (corrected AI suggestion)
