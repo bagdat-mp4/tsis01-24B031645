@@ -7,13 +7,13 @@ All texts live in `src/js/lang/kk.js`, `src/js/lang/ru.js`, `src/js/lang/en.js`.
 | Block (`data-section`) | Content | kk | ru | en | Source / owner |
 | --- | --- | --- | --- | --- | --- |
 | Navigation, buttons, form labels, validation messages, title, meta description | UI text | ✓ | ✓ | ✓ | written by me with AI help, reviewed by me |
-| intro | Name, role, short introduction | ✓ | ✓ | ✓ | me |
-| education | KBTU, Information Systems, 3rd year (2024 – now); School No. 15, Talgar district, Almaty region | ✓ | ✓ | ✓ | me |
+| intro | Name, role, short introduction, profile photo (alt text in 3 languages) | ✓ | ✓ | ✓ | me |
+| education | KBTU, Information Systems, 3rd year (2024 – now); School No. 15, Talgar district, Almaty region; languages: Kazakh native, Russian C1, English B1, Chinese beginner | ✓ | ✓ | ✓ | me (language levels are my own self-assessment) |
 | subjects | 12 completed courses + 4 current courses (code, name, description) — count corrected after review R-24 | ✓ | ✓ | ✓ | course list from my KBTU study plan; descriptions written by me (no grades) |
-| activities | Hobbies (running, football, films), Decentrathon 6.0, HackerRank SQL (Basic), Cisco Data Analytics, IBM Data Fundamentals | ✓ | ✓ | ✓ | me; facts checked against my certificates (not published) |
+| activities | Hobbies (running, football, films), strength (connecting with people), Decentrathon 6.0, HackerRank SQL (Basic), Cisco Data Analytics, IBM Data Fundamentals | ✓ | ✓ | ✓ | me; facts checked against my certificates (not published) |
 | projects | KitAi (Decentrathon 6.0), this website | ✓ | ✓ | ✓ | me |
 | plans | Study and career plans | ✓ | ✓ | ✓ | me |
-| contact | E-mail, GitHub, contact form | ✓ | ✓ | ✓ | me |
+| contact | E-mail, GitHub, LinkedIn, contact form | ✓ | ✓ | ✓ | me |
 | privacy | Privacy statement | ✓ | ✓ | ✓ | me |
 | 404 page | Error text and link home | ✓ | ✓ | ✓ | me |
 
@@ -25,7 +25,7 @@ All texts live in `src/js/lang/kk.js`, `src/js/lang/ru.js`, `src/js/lang/en.js`.
 | "BA" logo (inline SVG) | written for this project | me | project license (MIT) |
 | Icons (GitHub, mail, arrow, menu) | hand-written inline SVG paths, simple geometric shapes | me | project license (MIT) |
 | Fonts Unbounded, Manrope, JetBrains Mono | Google Fonts (fonts.googleapis.com, HTTPS) — Google receives the visitor's IP address; disclosed in the privacy statement (review R-04) | font authors | SIL Open Font License 1.1 |
-| Profile photo | will be added later by me | me | own photo |
+| Profile photo `src/img/bagdat.webp` | my own selfie, cropped to 600×600 and re-encoded (EXIF/GPS metadata removed) | me | own photo |
 
 Full list: [LICENSES.md](../LICENSES.md).
 
@@ -45,7 +45,9 @@ Full list: [LICENSES.md](../LICENSES.md).
 | Certificates (images, credential IDs, QR codes) | omitted | documents are not published; achievements are described in text only |
 | Hackathon team members' names | omitted | no permission from teammates; only the team name "KitAi" is mentioned |
 | Hobbies | public | required content |
-| Profile photo | public (planned) | my own photo, added by me later |
+| Profile photo | public | my own photo, only me in the picture; metadata (EXIF/GPS) removed before publishing (checked: no EXIF/XMP in the file) |
+| LinkedIn profile | public | professional link chosen by me |
+| Language levels, strengths | public | self-described, no certificates claimed |
 | Hosting / GitHub passwords | private | never committed, never submitted |
 
 ## Permissions

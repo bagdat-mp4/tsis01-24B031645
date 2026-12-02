@@ -17,7 +17,6 @@
     "InfinityFree adds a JavaScript anti-bot check: the first visit is redirected with ?i=1 and non-browser clients (curl, some crawlers) see a challenge page instead of the site.",
     "The contact form opens the visitor's own mail app (mailto:); visitors without a configured mail app must copy the e-mail address.",
     "Kazakh and Russian texts are rendered by JavaScript; without JavaScript the page is readable in English only.",
-    "Free hosting: no uptime guarantee, daily usage limits of the InfinityFree free plan apply.",
-    "Profile photo not added yet (animated BA monogram is shown instead)."
+    "Free hosting: no uptime guarantee, daily usage limits of the InfinityFree free plan apply."
   ]
 }

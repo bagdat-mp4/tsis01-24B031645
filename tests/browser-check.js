@@ -14,7 +14,7 @@
   const D = window.I18N;
   const out = [];
   const add = (test, ac, ok, detail) => out.push({ test, ac, result: ok ? "PASS" : "FAIL", detail: detail || "" });
-  const ALLOWED_SAME = ["con.email", "con.github", "con.mailPh"];
+  const ALLOWED_SAME = ["con.email", "con.github", "con.linkedin", "con.mailPh"];
   const MENU_WAIT = 700;                                   // fade-in of the mobile menu in a slow tab
   const menuBtn = $('[data-testid="menu"]');
   const isNarrow = () => getComputedStyle(menuBtn).display !== "none";   // breakpoint read from CSS, not hard-coded

@@ -92,7 +92,7 @@ const unknown = [...new Set([...usedKeys, ...jsKeys])].filter((k) => !(k in I.en
 check("S-05", `every key used in HTML pages and main.js exists (${new Set([...usedKeys, ...jsKeys]).size} keys)`, unknown.length === 0, unknown.join(","));
 // strings identical in all languages are allowed only for brand names / formats
 const same = base.filter((k) => typeof I.en[k] === "string" && I.en[k] === I.kk[k] && I.en[k] === I.ru[k]);
-check("S-05", "untranslated strings only from allow-list", same.every((k) => ["con.email", "con.github", "con.mailPh"].includes(k)), same.join(","));
+check("S-05", "untranslated strings only from allow-list", same.every((k) => ["con.email", "con.github", "con.linkedin", "con.mailPh"].includes(k)), same.join(","));
 
 // ---- S-06 privacy: no phone numbers, Student ID, credential IDs, grades words (NFR-04)
 const allSrc = textFiles.map((f) => readFileSync(f, "utf8")).join("\n");
@@ -102,6 +102,10 @@ check("S-06", "no Kazakh phone numbers in src/", !phone, phone && phone.join(","
 const idOutsideRepoUrl = allSrc.replaceAll("github.com/bagdat-mp4/tsis01-24B031645", "").includes("24B031645");
 check("S-06", "Student ID not shown on the site (only inside the required repository URL)", !idOutsideRepoUrl);
 check("S-06", "certificate credential IDs not published", !/9D5CD791FF0F|584a8e75|XKBEE01T/i.test(allSrc));
+// photos must not carry EXIF/XMP metadata (camera, GPS location)
+const photos = files.filter((f) => /\.(jpe?g|webp|png)$/i.test(f));
+const withMeta = photos.filter((f) => { const b = readFileSync(f); return b.includes("Exif") || b.includes("GPS") || b.includes("<x:xmpmeta"); });
+check("S-06", `photos have no EXIF/GPS/XMP metadata (${photos.length} files)`, withMeta.length === 0, withMeta.join(","));
 check("S-06", "no GPA / grade wording", !/\bGPA\b|\bgrade:|оценка:/i.test(allSrc));
 // Note (R-19): this only stops naive HTML scrapers; the address is public by the owner's decision and is assembled in main.js.
 check("S-06", "e-mail not written as plain text in HTML or language files", !/amantabagdat9@gmail\.com/.test(textFiles.filter((f) => !f.endsWith("main.js")).map((f) => readFileSync(f, "utf8")).join()));

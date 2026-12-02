@@ -55,6 +55,7 @@ Full output: [evidence/deploy/live-browser-check.txt](evidence/deploy/live-brows
 | Unknown URL → our 404 page with status 404, in the saved language | PASS |
 | All assets load, no `http://` resources, web fonts loaded, Kazakh/Cyrillic characters correct | PASS |
 | Redeploy after the agentic review (assets v=5): browser check 53/53 (375, 870 px), 50/50 (1280 px); CSP header + caching headers served | PASS (T-40, T-41) |
+| Update with photo, languages, strengths, LinkedIn (v=6, 2026-12-02): photo served (600×600 WebP, 29 KB), content test 36/36 (375 px), 35/35 (1280 px) | PASS (T-44, screenshot [live-desktop-ru-with-photo.jpg](evidence/deploy/live-desktop-ru-with-photo.jpg)) |
 | Lighthouse (mobile) | not run yet |
 | Real phone + Safari/Firefox, test by another person | planned (M-01 … M-07 in 04_testing.md) |
 
