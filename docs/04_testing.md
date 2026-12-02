@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with results: [tests.csv](tests.csv) (44 tests: 40 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review).
+All executed tests with results: [tests.csv](tests.csv) (46 tests: 42 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review).
 Raw outputs: [evidence/tests/](evidence/tests/).
 
 ## Requirements traceability

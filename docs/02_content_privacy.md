@@ -26,6 +26,8 @@ All texts live in `src/js/lang/kk.js`, `src/js/lang/ru.js`, `src/js/lang/en.js`.
 | Icons (GitHub, mail, arrow, menu) | hand-written inline SVG paths, simple geometric shapes | me | project license (MIT) |
 | Fonts Unbounded, Manrope, JetBrains Mono | Google Fonts (fonts.googleapis.com, HTTPS) — Google receives the visitor's IP address; disclosed in the privacy statement (review R-04) | font authors | SIL Open Font License 1.1 |
 | Profile photo `src/img/bagdat.webp` | my own selfie, cropped to 600×600 and re-encoded (EXIF/GPS metadata removed) | me | own photo |
+| Hobby photos `src/img/hobby-running.webp`, `src/img/hobby-football.webp` | my own photos, cropped to 480×600, metadata removed; captions and alt text in kk/ru/en | me | own photos |
+| KBTU logo `src/img/kbtu-logo.webp` | Youthall KBTU profile page (see LICENSES.md) | KBTU | trademark, nominative use |
 
 Full list: [LICENSES.md](../LICENSES.md).
 
@@ -55,13 +57,15 @@ Full list: [LICENSES.md](../LICENSES.md).
 - No other person's name, photo or personal information is published.
 - The team name "KitAi" and the shared hackathon result are mentioned. If a teammate objects, the result line will be removed.
 - Organizer names (Decentrathon, HackerRank, Cisco, IBM) are mentioned as plain text only; their logos are **not** used.
+- The KBTU logo is shown next to my university (added 2026-12-02 at my request). It is KBTU's trademark, used only to identify where I study; source and owner are recorded in LICENSES.md.
+- Hobby photos show only my own hands, feet, watch and ball — no other people. A photo from a film set that I sent was **not** published yet because other crew members are visible and the production's permission is not confirmed.
 
 ## Risk assessment: oversharing, copyright, false claims, bias, account security
 
 | Risk | What could go wrong | Control |
 | --- | --- | --- |
 | Oversharing | Publishing phone, address, ID or documents that enable identity theft or spam | Classification table above; NFR-04; test T-13 searches the built site for digits that look like a phone number and for the Student ID |
-| Copyright | Using logos, photos or templates I have no right to | Only my own SVG/shader, OFL fonts; every reused item listed in LICENSES.md; no company logos |
+| Copyright | Using logos, photos or templates I have no right to | My own SVG/shader and photos, OFL fonts; the only third-party logo is KBTU's (nominative use, owner and source recorded); every reused item listed in LICENSES.md |
 | False claims | AI writes "winner", "expert", inflated numbers | Every claim checked against my certificate or course list; hackathon described as "participant / team captain" with the exact numbers from our submission |
 | Bias in generated text | AI uses stereotypes or overly promotional tone, or a lower-quality Kazakh translation | I re-read all three languages; Kazakh text reviewed by me as a native speaker |
 | Account security | Leaking hosting / GitHub credentials through the public repo | `.gitignore` for `.env`, no credentials in files or commits, 2FA on GitHub, unique InfinityFree password, `git log -p` checked before tagging |

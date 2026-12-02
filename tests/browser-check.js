@@ -97,7 +97,9 @@
   const act = $('[data-section="activities"]');
   const ach = $$("#ach-list .ach");
   add("4 achievements, Decentrathon first, with dates", "AC-05", ach.length === 4 && /Decentrathon 6\.0/.test(ach[0].textContent) && ach.every((a) => a.querySelector(".ach-date").textContent.length > 3));
-  add("no images / certificate IDs in activities", "AC-05", act.querySelectorAll("img").length === 0 && !/9D5CD791FF0F|584a8e75/i.test(act.textContent));
+  // AC-05: no certificate images or IDs; the only pictures in this section are my hobby photos
+  add("no certificate images / IDs in activities (only hobby photos)", "AC-05",
+    $("#ach-list").querySelectorAll("img").length === 0 && [...act.querySelectorAll("img")].every((i) => i.closest(".hobby-gallery")) && !/9D5CD791FF0F|584a8e75/i.test(act.textContent));
 
   // AC-06 layout at this width
   const vw = window.innerWidth;

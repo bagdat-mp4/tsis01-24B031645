@@ -9,22 +9,22 @@ PASS  S-01  src/index.html: viewport meta
 PASS  S-01  src/index.html: meaningful <title>
 PASS  S-01  src/index.html: <html lang>
 PASS  S-01  src/index.html: language buttons lang-kk/ru/en
-PASS  S-01  src/index.html: every <img> has alt (1 images)
+PASS  S-01  src/index.html: every <img> has alt (4 images)
 PASS  S-02  index.html: all 8 data-section blocks
 PASS  S-02  index.html: mobile menu button data-testid="menu"
 PASS  S-03  no http:// resources or links in src/
 PASS  S-04  all local links and assets exist
-PASS  S-05  kk.js has exactly the keys of en.js (118)
+PASS  S-05  kk.js has exactly the keys of en.js (123)
 PASS  S-05  kk.js subjects have the same codes as en.js
-PASS  S-05  ru.js has exactly the keys of en.js (118)
+PASS  S-05  ru.js has exactly the keys of en.js (123)
 PASS  S-05  ru.js subjects have the same codes as en.js
 PASS  S-05  no empty translation strings
-PASS  S-05  every key used in HTML pages and main.js exists (114 keys)
+PASS  S-05  every key used in HTML pages and main.js exists (119 keys)
 PASS  S-05  untranslated strings only from allow-list
 PASS  S-06  no Kazakh phone numbers in src/
 PASS  S-06  Student ID not shown on the site (only inside the required repository URL)
 PASS  S-06  certificate credential IDs not published
-PASS  S-06  photos have no EXIF/GPS/XMP metadata (1 files)
+PASS  S-06  photos have no EXIF/GPS/XMP metadata (4 files)
 PASS  S-06  no GPA / grade wording
 PASS  S-06  e-mail not written as plain text in HTML or language files
 PASS  S-07  src/404.html: Content-Security-Policy meta
@@ -44,6 +44,6 @@ PASS  S-08  no role=alert on field errors; subject grid is not a live region (R-
 PASS  S-08  every form field has a <label for>
 PASS  S-08  CSS honours prefers-reduced-motion
 PASS  S-08  background.js honours prefers-reduced-motion
-PASS  S-09  total size of src/ = 142.8 KB (< 500 KB)
+PASS  S-09  total size of src/ = 202.2 KB (< 500 KB)
 
 47/47 checks passed
