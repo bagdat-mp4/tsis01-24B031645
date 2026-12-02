@@ -1,0 +1,13 @@
+AC-11 reduced-motion check — tests/reduced-motion-check.sh, headless Google Chrome (--force-prefers-reduced-motion vs normal), 1280x800, 2026-12-02
+
+Local preview http://localhost:8080/?lang=en:
+reduced  reveal blocks visible after load: 28/28; hero letter delays: 0.0..0.0 s
+normal   reveal blocks visible after load: 6/28; hero letter delays: 0.15..0.63 s
+Expected: reduced → all blocks visible and all delays 0; normal → only the first screen visible, delays > 0.
+
+Live site https://bagdat.freedev.app/?lang=en:
+reduced  reveal blocks visible after load: 28/28; hero letter delays: 0.0..0.0 s
+normal   reveal blocks visible after load: 6/28; hero letter delays: 0.15..0.63 s
+Expected: reduced → all blocks visible and all delays 0; normal → only the first screen visible, delays > 0.
+
+Screenshots: ac11-reduced-motion.jpg / ac11-normal-motion.jpg (local, reduced: all content visible, no letter animation).

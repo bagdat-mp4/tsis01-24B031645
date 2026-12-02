@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with results: [tests.csv](tests.csv) (46 tests: 42 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review).
+All executed tests with results: [tests.csv](tests.csv) (48 tests: 44 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review).
 Raw outputs: [evidence/tests/](evidence/tests/).
 
 ## Requirements traceability
@@ -17,7 +17,7 @@ Raw outputs: [evidence/tests/](evidence/tests/).
 | AC-08 | FR-09 / US-06 validation messages | T-09 | PASS |
 | AC-09 | FR-09 / US-06 mail app opens pre-filled | M-01 (manual, planned) | not run yet |
 | AC-10 | NFR-02 / US-07 keyboard, focus ring | T-10, T-31 (FAIL) → T-32 | PASS |
-| AC-11 | NFR-02 / US-08 reduced motion | M-02 (manual, planned) | not run yet |
+| AC-11 | NFR-02 / US-08 reduced motion | T-47 (local), T-48 (hosted) — headless Chrome with `--force-prefers-reduced-motion` | PASS |
 | AC-12 | FR-12 / US-09 404 page | T-11 (local), T-27 (hosted) | PASS |
 
 Non-functional checks without an AC: links T-12, security T-13, privacy T-14/T-15, HTML/CSS validity T-16/T-17, contrast T-18, touch targets T-19, translations T-20, size T-21, browsers T-22.
@@ -30,6 +30,7 @@ Non-functional checks without an AC: links T-12, security T-13, privacy T-14/T-1
 | `tests/browser-check.js` (runs in the page) | language switching in kk/ru/en incl. html lang, title, meta, storage, URL; subjects; validation messages; nav scroll; achievements; 375 px menu; touch targets; loaded resources | open the site → DevTools Console → paste file | 43/43 at 1280 px, 46/46 at 375 px ([desktop](evidence/tests/browser-check-desktop-1280.txt), [mobile](evidence/tests/browser-check-mobile-375.txt)) |
 | W3C Nu HTML validator | HTML validity of both pages | upload file at https://validator.w3.org/nu/ | 0 errors ([output](evidence/tests/w3c-and-links.txt)) |
 | W3C CSS validator | CSS validity | https://jigsaw.w3.org/css-validator/ | 0 errors |
+| `tests/reduced-motion-check.sh` (headless Chrome) | AC-11: with `--force-prefers-reduced-motion` all blocks visible at once and no letter animation | `./tests/reduced-motion-check.sh [URL]` | 28/28 visible vs 6/28 normally, local and live ([output](evidence/tests/ac11-reduced-motion.txt)) |
 | WCAG contrast script | contrast of all text colour pairs | see [contrast.txt](evidence/tests/contrast.txt) | all ≥ 4.5:1 |
 | Lighthouse | performance, accessibility, best practices on the **deployed** site | Chrome DevTools → Lighthouse, mobile | not run yet |
 
