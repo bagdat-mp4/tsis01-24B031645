@@ -9,7 +9,7 @@ FR-07,FR,,"Projects section shows projects with links only where they are safe t
 FR-08,FR,,"Plans section describes future study and career plans",medium,1
 FR-09,FR,,"Contact section shows e-mail and GitHub links and a contact form with client-side validation that prepares an e-mail",high,2
 FR-10,FR,,"Privacy section states what data is published and what is not collected",high,1
-FR-11,FR,,"Sticky navigation links to every section; on small screens it collapses into a menu button",high,1
+FR-11,FR,,"Sticky navigation links to every main section (privacy statement linked from the footer, amended after review R-03); up to 1000 px wide it collapses into a menu button",high,1
 FR-12,FR,,"Unknown URLs show a custom 404 page in three languages with a link to the home page",low,2
 NFR-01,NFR,,"Layout works from 375 px to 1440 px wide with no horizontal scrolling",high,1
 NFR-02,NFR,,"Accessibility: WCAG 2.1 AA text contrast, keyboard access, visible focus, alt text, skip link, prefers-reduced-motion respected",high,2
@@ -33,7 +33,7 @@ AC-02,AC,US-01,"Given I pressed KK, When I inspect the page, Then html lang is k
 AC-03,AC,US-02,"Given I selected RU, When I reload the page, Then the page opens in Russian",medium,1
 AC-04,AC,US-03,"Given the home page, When I click Education in the navigation, Then the page scrolls to the section with KBTU, major and previous school",high,1
 AC-05,AC,US-03,"Given the activities section, When I read it, Then Decentrathon 6.0 and three certificates are listed with dates and without certificate images or IDs",high,1
-AC-06,AC,US-04,"Given a 375 px wide screen, When I open the menu button, Then all section links and KK/RU/EN buttons are visible and the page has no horizontal scroll",high,1
+AC-06,AC,US-04,"Given a 375 px wide screen (and any width up to 1440 px), When I open the menu button, Then all navigation links and KK/RU/EN buttons are visible, the header fits and the page has no horizontal scroll",high,1
 AC-07,AC,US-05,"Given the subjects section, When I switch between KK, RU and EN, Then every subject shows its code, name and description in that language",high,1
 AC-08,AC,US-06,"Given the contact form with an empty or invalid e-mail, When I press Send, Then an error message in the current language appears next to the field",high,2
 AC-09,AC,US-06,"Given the form is filled correctly, When I press Send, Then my mail app opens with the subject and message pre-filled",high,2

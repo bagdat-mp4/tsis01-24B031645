@@ -1,0 +1,24 @@
+tests/browser-check.js (version after the review, R-20) — local preview http://localhost:8080, built-in Chromium 156
+date: 2026-12-02, asset version v=4 (CSS/JS of the review fixes; v=5 only changes the --violet-text colour)
+
+width     checks   result
+375 px    53       53/53 PASS   (mobile emulation; includes menu, Esc-focus, header-fit checks)
+768 px    53       53/53 PASS
+870 px    53       53/53 PASS   (was broken before R-02: logo 0 px, EN button outside the viewport)
+910 px    53       53/53 PASS   (was broken before R-02: "Басты бет" wrapped in KK)
+1024 px   50       first run 49/50 FAIL "no horizontal scroll at 1024px -> scrollWidth 1037"
+                   → defect D-08 (rotating orbit box wider than the viewport); fixed with overflow-x: clip on .hero
+          50       after fix 50/50 PASS
+1280 px   50       50/50 PASS
+(desktop widths >= 1001 px have no mobile menu, so 3 menu checks are skipped)
+
+Separate checks in the same session:
+- R-06 by real key press on the live site BEFORE the fix: focus on "Предметы" in the open menu → Escape → activeElement = BODY.
+  After the fix (browser-check): Escape → menu closed, activeElement = menu button.
+- D-04 re-test: open /?lang=en#subjects → #subjects top = 92 px (header offset) → PASS.
+- R-01: <html> without class "js" → .reveal opacity = 1 (content visible without JavaScript) → PASS.
+- R-01 safety net: class "js" but no "reveal-ready" (main.js did not run) → opacity 0.21 at 200 ms, 1 at 2.9 s → PASS.
+- R-11: #contact-form hidden attribute is removed by main.js (hidden = false after the submit handler is attached) → PASS.
+- R-04 verified on the live site before the fix: cookie names = ["__test"], third-party host = fonts.googleapis.com.
+- R-02 verified on the live site before the fix at 870 px: RU logo 0 px, EN button right edge 880 px > 870 px;
+  KK logo 9 px and "Басты бет" wrapped (screenshot r02-header-870-ru-before.png).

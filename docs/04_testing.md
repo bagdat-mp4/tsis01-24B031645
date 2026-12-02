@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with results: [tests.csv](tests.csv) (28 tests so far: 27 PASS, 1 FAIL that was fixed and re-tested as T-15; T-23…T-28 on the deployed site).
+All executed tests with results: [tests.csv](tests.csv) (39 tests: 35 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review).
 Raw outputs: [evidence/tests/](evidence/tests/).
 
 ## Requirements traceability
@@ -12,11 +12,11 @@ Raw outputs: [evidence/tests/](evidence/tests/).
 | AC-03 | FR-02 / US-02 language remembered | T-04 | PASS |
 | AC-04 | FR-04 / US-03 nav to Education | T-05 | PASS |
 | AC-05 | FR-06 / US-03 achievements, no documents | T-06 | PASS |
-| AC-06 | FR-11 / US-04 375 px menu, no h-scroll | T-07 | PASS |
+| AC-06 | FR-11 / US-04 menu, header fits, no h-scroll (375–1280 px) | T-07, T-23, T-29 (FAIL) → T-30, T-35 (FAIL) → T-36 | PASS |
 | AC-07 | FR-05 / US-05 subjects in 3 languages | T-08 | PASS |
 | AC-08 | FR-09 / US-06 validation messages | T-09 | PASS |
 | AC-09 | FR-09 / US-06 mail app opens pre-filled | M-01 (manual, planned) | not run yet |
-| AC-10 | NFR-02 / US-07 keyboard, focus ring | T-10 | PASS |
+| AC-10 | NFR-02 / US-07 keyboard, focus ring | T-10, T-31 (FAIL) → T-32 | PASS |
 | AC-11 | NFR-02 / US-08 reduced motion | M-02 (manual, planned) | not run yet |
 | AC-12 | FR-12 / US-09 404 page | T-11 (local), T-27 (hosted) | PASS |
 
@@ -63,10 +63,12 @@ Plan (checklist for the tester, ~10 minutes, results go into tests.csv as M-NN r
 | D-01 | visual check of first output | Form error text grey instead of red (`.card p` more specific than `.field-error`) | `.card .field-error`, `.card .form-status` | T-09 PASS |
 | D-02 | visual check | After a fast jump to the bottom, sections stayed invisible (scroll reveal waited for IntersectionObserver) | scroll "sweep" fallback in `main.js` | browser check, all `.reveal` visible |
 | D-03 | testing | Old JS/CSS served from browser cache after changes | `?v=` version in asset URLs (now v=2) | T-22 shows `style.css?v=2` |
-| D-04 | testing | Opening `/#subjects` did not land on the section (lists rendered later) | re-scroll to hash after rendering | not re-tested separately yet |
+| D-04 | testing | Opening `/#subjects` did not land on the section (lists rendered later) | re-scroll to hash after rendering | T-33 PASS (2026-12-02) |
 | D-05 | code review | Inline `style` in 404.html would be blocked by CSP | class `.push-right` | T-13 PASS |
 | D-06 | static check S-06 (T-14 FAIL) | Student ID inside the GitHub repository link | accepted: the course requires repo name `tsis01-<StudentID>`; ID is not shown as text; privacy table updated | T-15 PASS |
 | D-07 | review of touch-target test | Desktop language buttons 40 px high (< 44 px, NFR-02) | `min-height: 44px` | T-19 PASS |
+| D-08 | new 1024 px run of the improved browser check (review R-20) | Horizontal scroll at 1024 px: the rotating orbit's box is wider than the viewport | `.hero { overflow-x: clip }` | T-35 FAIL → T-36 PASS |
+| R-xx | agentic review | 26 findings (header overflow 861–945 px, Esc focus, false privacy text, contrast, live regions, …) | see [05_ai_review.md](05_ai_review.md) | T-29…T-39 |
 | TD-01 | test run (not a site defect) | AC-04 test clicked while a previous smooth scroll was still running | test waits until scrolling stops | T-05 PASS |
 | TD-02 | test run (not a site defect) | Menu visibility checked 350 ms after click in a slow tab | wait 700 ms | T-07 PASS |
 
@@ -79,6 +81,6 @@ Plan (checklist for the tester, ~10 minutes, results go into tests.csv as M-NN r
 | Input validation | name 2–60, e-mail pattern + ≤ 120, message 10–1000 chars; `maxlength` on fields; values are only URL-encoded into a `mailto:` link, never inserted as HTML (`textContent` only, no `innerHTML`) | T-09 |
 | Secrets | no credentials anywhere; `git log -p --all` scanned for tokens/keys/passwords → none; GitHub token stored only in macOS Keychain; hosting password not in repo | T-13 |
 | Authentication | not used (`has_auth: false`) → no login surface, no private content on the server | — |
-| Graceful failure | no WebGL → CSS gradient; no JavaScript → page readable in English; `localStorage` blocked → language still works (try/catch); unknown URL → 404 page; reduced motion → static background | T-11, code review |
+| Graceful failure | no WebGL → CSS gradient; no JavaScript → static English text readable, lists/form/language switch need JS (claim corrected after review R-01, T-34); main.js fails → CSS safety net shows content after 2.5 s; `localStorage` blocked → language still works (try/catch); unknown URL → 404 page; reduced motion → static background | T-11, code review |
 | Privacy | no phone, address, grades, documents, certificate IDs; e-mail assembled in JS; no cookies, analytics or trackers | T-15 |
 | Backup | full source in public GitHub repo (pushed 2026-12-01) + local copy; release will be tagged `v1.0` | GitHub |

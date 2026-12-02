@@ -14,31 +14,35 @@ PASS  S-02  index.html: all 8 data-section blocks
 PASS  S-02  index.html: mobile menu button data-testid="menu"
 PASS  S-03  no http:// resources or links in src/
 PASS  S-04  all local links and assets exist
-PASS  S-05  kk.js has exactly the keys of en.js (103)
+PASS  S-05  kk.js has exactly the keys of en.js (106)
 PASS  S-05  kk.js subjects have the same codes as en.js
-PASS  S-05  ru.js has exactly the keys of en.js (103)
+PASS  S-05  ru.js has exactly the keys of en.js (106)
 PASS  S-05  ru.js subjects have the same codes as en.js
 PASS  S-05  no empty translation strings
-PASS  S-05  every data-i18n key used in index.html exists
+PASS  S-05  every key used in HTML pages and main.js exists (102 keys)
 PASS  S-05  untranslated strings only from allow-list
 PASS  S-06  no Kazakh phone numbers in src/
 PASS  S-06  Student ID not shown on the site (only inside the required repository URL)
 PASS  S-06  certificate credential IDs not published
 PASS  S-06  no GPA / grade wording
-PASS  S-06  e-mail not written as plain text in HTML
+PASS  S-06  e-mail not written as plain text in HTML or language files
 PASS  S-07  src/404.html: Content-Security-Policy meta
 PASS  S-07  src/404.html: no inline <script> code
 PASS  S-07  src/404.html: no inline style attributes
 PASS  S-07  src/index.html: Content-Security-Policy meta
 PASS  S-07  src/index.html: no inline <script> code
 PASS  S-07  src/index.html: no inline style attributes
-PASS  S-07  external links opened in new tab use rel=noopener
+PASS  S-07  external links opened in new tab use rel=noopener (all pages)
+PASS  S-07  CSP meta is identical on all pages (R-17)
 PASS  S-07  no tokens, keys or passwords in the whole git history
-PASS  S-07  .htaccess: HTTPS redirect, 404 page, nosniff
+PASS  S-07  .htaccess: HTTPS redirect, 404 page, nosniff, CSP header with frame-ancestors
+PASS  S-07  contact form cannot submit natively without JS (hidden, method=post) (R-11)
 PASS  S-08  skip link is the first focusable element
+PASS  S-08  boot.js loads before deferred scripts on every page, CSS hides content only under .js (R-01)
+PASS  S-08  no role=alert on field errors; subject grid is not a live region (R-07, R-10)
 PASS  S-08  every form field has a <label for>
 PASS  S-08  CSS honours prefers-reduced-motion
 PASS  S-08  background.js honours prefers-reduced-motion
-PASS  S-09  total size of src/ = 99.9 KB (< 500 KB)
+PASS  S-09  total size of src/ = 109.6 KB (< 500 KB)
 
-42/42 checks passed
+46/46 checks passed

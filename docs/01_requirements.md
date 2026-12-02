@@ -72,7 +72,7 @@ Full text, priority and iteration of each item is in [requirements.csv](requirem
 | FR-08 | Plans section: future study and career plans | medium |
 | FR-09 | Contact section: e-mail, GitHub and validated contact form | high |
 | FR-10 | Privacy statement section | high |
-| FR-11 | Sticky navigation with anchors and a mobile menu | high |
+| FR-11 | Sticky navigation with anchors to every main section and a mobile menu; privacy statement linked from the footer (amended after review R-03) | high |
 | FR-12 | Custom 404 page in three languages with a link home | low |
 | NFR-01 | Responsive 375–1440 px, no horizontal scroll | high |
 | NFR-02 | Accessibility: WCAG 2.1 AA contrast, keyboard, alt text, visible focus, reduced motion | high |

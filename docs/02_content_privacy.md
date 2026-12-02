@@ -9,7 +9,7 @@ All texts live in `src/js/lang/kk.js`, `src/js/lang/ru.js`, `src/js/lang/en.js`.
 | Navigation, buttons, form labels, validation messages, title, meta description | UI text | ✓ | ✓ | ✓ | written by me with AI help, reviewed by me |
 | intro | Name, role, short introduction | ✓ | ✓ | ✓ | me |
 | education | KBTU, Information Systems, 3rd year (2024 – now); School No. 15, Talgar district, Almaty region | ✓ | ✓ | ✓ | me |
-| subjects | 10 completed courses + 4 current courses (code, name, description) | ✓ | ✓ | ✓ | course list from my KBTU study plan; descriptions written by me (no grades) |
+| subjects | 12 completed courses + 4 current courses (code, name, description) — count corrected after review R-24 | ✓ | ✓ | ✓ | course list from my KBTU study plan; descriptions written by me (no grades) |
 | activities | Hobbies (running, football, films), Decentrathon 6.0, HackerRank SQL (Basic), Cisco Data Analytics, IBM Data Fundamentals | ✓ | ✓ | ✓ | me; facts checked against my certificates (not published) |
 | projects | KitAi (Decentrathon 6.0), this website | ✓ | ✓ | ✓ | me |
 | plans | Study and career plans | ✓ | ✓ | ✓ | me |
@@ -24,7 +24,7 @@ All texts live in `src/js/lang/kk.js`, `src/js/lang/ru.js`, `src/js/lang/en.js`.
 | Animated gradient background (WebGL shader) | written for this project | me | project license (MIT) |
 | "BA" logo (inline SVG) | written for this project | me | project license (MIT) |
 | Icons (GitHub, mail, arrow, menu) | hand-written inline SVG paths, simple geometric shapes | me | project license (MIT) |
-| Fonts Unbounded, Manrope, JetBrains Mono | Google Fonts (fonts.googleapis.com, HTTPS) | font authors | SIL Open Font License 1.1 |
+| Fonts Unbounded, Manrope, JetBrains Mono | Google Fonts (fonts.googleapis.com, HTTPS) — Google receives the visitor's IP address; disclosed in the privacy statement (review R-04) | font authors | SIL Open Font License 1.1 |
 | Profile photo | will be added later by me | me | own photo |
 
 Full list: [LICENSES.md](../LICENSES.md).
@@ -63,7 +63,8 @@ Full list: [LICENSES.md](../LICENSES.md).
 | False claims | AI writes "winner", "expert", inflated numbers | Every claim checked against my certificate or course list; hackathon described as "participant / team captain" with the exact numbers from our submission |
 | Bias in generated text | AI uses stereotypes or overly promotional tone, or a lower-quality Kazakh translation | I re-read all three languages; Kazakh text reviewed by me as a native speaker |
 | Account security | Leaking hosting / GitHub credentials through the public repo | `.gitignore` for `.env`, no credentials in files or commits, 2FA on GitHub, unique InfinityFree password, `git log -p` checked before tagging |
-| Spam to my e-mail | E-mail address scraped from the page | Address assembled in JavaScript from parts, not written as plain text in HTML; contact form uses mailto, nothing is stored on the server |
+| Spam to my e-mail | E-mail address scraped from the page | The address is public by my decision. It is assembled in JavaScript, which only stops naive HTML scrapers (wording corrected after review R-19); the contact form uses mailto and stores nothing |
+| Third parties | Visitor data sent to others | Disclosed in the privacy statement (review R-04): Google Fonts receives the IP address; InfinityFree sets the technical anti-bot cookie `__test` and keeps standard server logs; no analytics, ads or trackers of my own |
 
 ## Contact method
 

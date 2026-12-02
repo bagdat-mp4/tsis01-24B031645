@@ -49,14 +49,14 @@ Markup structure (all landmarks are semantic):
 ## Navigation
 
 - Sticky glass header with anchor links to every section; the link of the section in view is highlighted (IntersectionObserver).
-- Under 860 px the links and language buttons move into a drop-down opened by the menu button (`data-testid="menu"`, `aria-expanded`, closes on Esc and on link click).
+- Up to 1000 px wide (raised from 860 px after review R-02, so the Russian and Kazakh labels always fit) the links and language buttons move into a drop-down opened by the menu button (`data-testid="menu"`, `aria-expanded`, closes on Esc and on link click).
 - First focusable element is a "Skip to content" link.
 - Deep links work: `/#subjects`, `/?lang=en#projects`.
 
 ## Language switching
 
 1. Every translatable element has `data-i18n="key"` (text) or `data-i18n-attr="attr:key"` (alt, aria-label, placeholder, content).
-2. The HTML already contains English text, so the page is readable even without JavaScript.
+2. The HTML already contains English text. Without JavaScript the headings, texts and links are readable in English; the subject list, the achievement list, the e-mail address, the contact form and the language switch need JavaScript (corrected after review R-01 — the first version of this document claimed the whole page works without JS).
 3. On load `i18n.js` chooses the language in this order: `?lang=` in URL → `localStorage` → browser language (`kk`, `ru`, else `en`).
 4. `setLanguage(code)` fills all keys from `window.I18N[code]`, sets `<html lang>`, `<title>`, meta description and Open Graph tags, marks the active button with `aria-pressed="true"`, saves the choice in `localStorage` and updates the URL with `history.replaceState` (no reload, scroll position kept).
 5. Buttons `data-testid="lang-kk|lang-ru|lang-en"` are in the header on every page, including 404.
@@ -75,7 +75,7 @@ Sequence: see [diagrams/sequence-language-switch.mmd](diagrams/sequence-language
 ### D-01. Translations in JavaScript dictionaries on one page (instead of three separate HTML copies)
 - **Chosen:** one `index.html` + `lang/kk.js`, `ru.js`, `en.js`.
 - **Pros:** one markup to maintain; switching is instant and keeps scroll position; works when opened from disk (no `fetch`), every key can be checked for presence in all three files.
-- **Cons:** search engines mostly index the default (English) text; needs JavaScript for kk/ru (without JS the page stays readable in English).
+- **Cons:** search engines mostly index the default (English) text; needs JavaScript for kk/ru and for the lists rendered from the dictionaries (without JS the static English text stays readable).
 - **Rejected alternative:** `/kk/`, `/ru/`, `/en/` folders — better SEO, but three copies of markup to keep in sync and higher risk of untranslated or outdated text.
 
 ### D-02. Hand-written WebGL shader background (instead of Three.js / react-three-fiber / shadergradient)

@@ -1,0 +1,10 @@
+WCAG contrast of small tag text (AA needs >= 4.5:1), 2026-12-02
+FAIL  4.42:1  old --violet #8b6cff           on card over darkest page #07070d (card ≈ #1f1f29)
+PASS  6.46:1  reviewer's #a993ff             on card over darkest page #07070d (card ≈ #1f1f29)
+PASS  7.57:1  chosen --violet-text #b6a4ff   on card over darkest page #07070d (card ≈ #1f1f29)
+FAIL  3.97:1  old --violet #8b6cff           on card over typical shader (card ≈ #28263c)
+PASS  5.80:1  reviewer's #a993ff             on card over typical shader (card ≈ #28263c)
+PASS  6.80:1  chosen --violet-text #b6a4ff   on card over typical shader (card ≈ #28263c)
+FAIL  3.04:1  old --violet #8b6cff           on card over violet-heavy shader (violet*0.55) (card ≈ #3d355e)
+FAIL  4.44:1  reviewer's #a993ff             on card over violet-heavy shader (violet*0.55) (card ≈ #3d355e)
+PASS  5.21:1  chosen --violet-text #b6a4ff   on card over violet-heavy shader (violet*0.55) (card ≈ #3d355e)
