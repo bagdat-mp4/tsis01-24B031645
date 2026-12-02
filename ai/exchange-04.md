@@ -27,22 +27,28 @@ fatal: Authentication failed for 'https://github.com/bagdat-mp4/tsis01-24B031645
 
 ## Complete response
 
+Verbatim text shown to me in this turn (between the two messages the assistant tried to reuse the first terminal tab, which was refused because I had typed in it, and opened a new tab "github push 2" with `git push -u origin main`):
+
 > Ошибка означает, что в поле **Password** был введён обычный пароль от GitHub. С 2021 года GitHub принимает в этом поле **только токен**. Снова запускаю push в той же вкладке, чтобы вы ввели уже токен.
->
-> *(the agent opened a new terminal tab "github push 2" with `git push -u origin main`, because I had typed in the first tab)*
->
-> Push не прошёл: в поле **Password** нужно вводить не пароль от GitHub, а **токен**. Новый push уже ждёт во вкладке «github push 2».
+
+**Final answer:**
+
+> Push не прошёл: в поле **Password** нужно вводить не пароль от GitHub, а **токен**. Новый push уже ждёт во вкладке github push 2.
 >
 > ## Шаг 1. Создайте токен (2 минуты)
-> 1. Откройте в браузере https://github.com/settings/tokens/new. Если GitHub спросит пароль, это нормально: здесь он нужен.
-> 2. Note: `tsis01 push`
-> 3. Expiration: `30 days`
-> 4. Поставьте галочку ☑ repo (самая первая в списке)
-> 5. Пролистайте вниз → Generate token
-> 6. Нажмите значок копирования рядом с токеном `ghp_xxxxxxxx...`. Токен показывается только один раз.
+> 1. Откройте в браузере **https://github.com/settings/tokens/new**. Если GitHub спросит пароль, это нормально: здесь он нужен.
+> 2. **Note:** `tsis01 push`
+> 3. **Expiration:** `30 days`
+> 4. Поставьте галочку **☑ repo** (самая первая в списке)
+> 5. Пролистайте вниз → **Generate token**
+> 6. Нажмите **значок копирования** рядом с токеном `ghp_xxxxxxxx...`. Токен показывается только один раз.
 >
 > ## Шаг 2. Введите во вкладке «github push 2»
-> Username → `bagdat-mp4` → Enter; Password → ⌘V (вставить токен) → Enter. Токен при вставке не отображается, это нормально.
+> ```
+> Username for 'https://github.com':  bagdat-mp4        ← Enter
+> Password for 'https://...':         ⌘V (вставить токен) ← Enter
+> ```
+> Токен при вставке не отображается, ни звёздочек, ни символов. Это нормально: просто нажмите ⌘V, затем Enter.
 >
 > ⚠️ Токен никому не отправляйте, даже мне в чат.
 
