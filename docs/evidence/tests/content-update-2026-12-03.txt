@@ -12,3 +12,11 @@ Local checks (python3 -m http.server on src/, built-in browser of the Claude des
   tests/browser-check.js, 1280x800, ?lang=kk ................ 50/50 passed
 Note: a first run in a hidden background tab gave 51/53 (menu checks) because the browser throttles timers in
 background tabs; the same run with the tab in front passed 53/53 (same cause as TD-02, test environment only).
+
+Live check after redeploy (2026-12-03, built-in browser, https://bagdat.freedev.app/?lang=ru → ?lang=ru&i=1):
+  fetched byte sizes: index.html 21041, 404.html 3208, js/lang/kk.js 17177, ru.js 16591, en.js 11058 — identical to src/
+  scripts with ?v=8: 7
+  intro.role (ru): «Студент «Информационных систем» в КБТУ · Аналитика данных и бизнес-аналитика»
+  ticker: SQL · Python · Statistics · Data visualisation · Business analytics · HTML · CSS · JS · Git · Kaggle
+The full tests/browser-check.js was not repeated on the live site this time: the served files are byte-identical to the
+locally tested ones (T-49), and the browser pane was hidden, which throttles timers (see TD-02).
