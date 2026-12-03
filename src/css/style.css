@@ -103,8 +103,9 @@ body.has-pointer .cursor-glow { opacity: 1; }
   display: flex; align-items: center; gap: 16px; border-radius: 18px;
 }
 .logo { display: inline-flex; flex: none; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; border-radius: 12px; }
-.logo-box { fill: rgba(198, 255, 61, 0.12); stroke: rgba(198, 255, 61, 0.5); }
-.logo-path { fill: none; stroke: var(--lime); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.logo-box { fill: var(--bg); stroke: rgba(198, 255, 61, 0.45); }
+.logo-path { fill: none; stroke: var(--lime); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.logo-dot { fill: var(--violet); }
 .nav-panel { margin-left: auto; display: flex; align-items: center; gap: 18px; }
 .nav-list { display: flex; gap: 4px; }
 .nav-list a {

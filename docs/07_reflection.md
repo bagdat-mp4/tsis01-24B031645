@@ -12,7 +12,7 @@ Deployment was the hardest practical part. My first hosting account was never ac
 
 ## What I verified
 
-I did not want to trust the AI blindly, so most claims have evidence. A static script runs 47 checks, including secrets in the whole git history and metadata in photos. A browser script checks all three languages, the form, the menu and the layout at six widths from 375 to 1280 px; the improved version found a real defect at 1024 px that earlier tests missed. W3C validators report 0 errors, and every text colour passes WCAG AA. Reduced motion was checked in headless Chrome. All checks were repeated on the live HTTPS site, and tests.csv now has 50 tests.
+I did not want to trust the AI blindly, so most claims have evidence. A static script runs 47 checks, including secrets in the whole git history and metadata in photos. A browser script checks all three languages, the form, the menu and the layout at six widths from 375 to 1280 px; the improved version found a real defect at 1024 px that earlier tests missed. W3C validators report 0 errors, and every text colour passes WCAG AA. Reduced motion was checked in headless Chrome. All checks were repeated on the live HTTPS site, and tests.csv now has 51 tests.
 
 The independent review agent found 26 problems. Some were serious: the header broke between 861 and 945 px in Russian, keyboard focus was lost after Escape, and my privacy text claimed "no cookies" although the hosting sets one. Two of the reviewer's own fixes were wrong, which I only noticed because I measured them. I also made a verification mistake myself: I tested the hosting's anti-bot page instead of my site and wrongly blamed a security header. That taught me to check what I am actually measuring.
 

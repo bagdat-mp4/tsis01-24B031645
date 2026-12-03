@@ -20,3 +20,11 @@ Live check after redeploy (2026-12-03, built-in browser, https://bagdat.freedev.
   ticker: SQL · Python · Statistics · Data visualisation · Business analytics · HTML · CSS · JS · Git · Kaggle
 The full tests/browser-check.js was not repeated on the live site this time: the served files are byte-identical to the
 locally tested ones (T-49), and the browser pane was hidden, which throttles timers (see TD-02).
+
+Logo change (2026-12-03): the owner did not like the first "BA" monogram (the letters touched) and chose variant 3 of four
+drawn options: lowercase "ba" in lime with a violet dot. Changed: src/index.html, src/404.html (inline SVG), src/css/style.css
+(.logo-box, .logo-path, new .logo-dot), src/img/favicon.svg; versions v=8 -> v=9, favicon ?v=2.
+  node tests/static-check.mjs ............................. 47/47 checks passed
+  tests/browser-check.js, 375x812, ?lang=ru ................. 53/53 passed
+  tests/browser-check.js, 1280x800, ?lang=kk ................ 50/50 passed (logo link 44x44 px, dot fill rgb(139,108,255))
+  live after redeploy: index.html 21109 B, 404.html 3276 B, css/style.css 23369 B, img/favicon.svg 358 B — identical to src/

@@ -22,7 +22,7 @@ All texts live in `src/js/lang/kk.js`, `src/js/lang/ru.js`, `src/js/lang/en.js`.
 | Item | Source | Owner | License |
 | --- | --- | --- | --- |
 | Animated gradient background (WebGL shader) | written for this project | me | project license (MIT) |
-| "BA" logo (inline SVG) | written for this project | me | project license (MIT) |
+| "ba." logo (inline SVG; replaced the first "BA" monogram on 2026-12-03 at my request) | written for this project | me | project license (MIT) |
 | Icons (GitHub, mail, arrow, menu) | hand-written inline SVG paths, simple geometric shapes | me | project license (MIT) |
 | Fonts Unbounded, Manrope, JetBrains Mono | Google Fonts (fonts.googleapis.com, HTTPS) — Google receives the visitor's IP address; disclosed in the privacy statement (review R-04) | font authors | SIL Open Font License 1.1 |
 | Profile photo `src/img/bagdat.webp` | my own selfie, cropped to 600×600 and re-encoded (EXIF/GPS metadata removed) | me | own photo |
