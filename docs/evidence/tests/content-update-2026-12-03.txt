@@ -1,0 +1,14 @@
+Content update requested by the owner on 2026-12-03
+Owner's message (Russian): the intro sentence "Мне нравится разбираться, как всё устроено изнутри — от SQL-запросов до GPU-ядер …" is not true; he wants to work in data analytics and business analytics, for example in a bank.
+
+Changed keys in src/js/lang/kk.js, ru.js, en.js: meta.description, intro.role, intro.text, plan.p1, plan.p2, plan.p3
+Changed in src/index.html: English fallback texts of the same keys, meta description, skills ticker
+  (removed Triton, QLoRA, WebGL; added Statistics, Data visualisation, Business analytics — backed by the Statistics course,
+   the IBM Data Fundamentals course and the Cisco Data Analytics course listed on the site); asset version v=7 -> v=8 in index.html and 404.html
+
+Local checks (python3 -m http.server on src/, built-in browser of the Claude desktop app):
+  node tests/static-check.mjs ............................. 47/47 checks passed
+  tests/browser-check.js, 375x812 mobile emulation, ?lang=ru  53/53 passed
+  tests/browser-check.js, 1280x800, ?lang=kk ................ 50/50 passed
+Note: a first run in a hidden background tab gave 51/53 (menu checks) because the browser throttles timers in
+background tabs; the same run with the tab in front passed 53/53 (same cause as TD-02, test environment only).

@@ -2,7 +2,7 @@
 window.I18N = window.I18N || {};
 window.I18N.en = {
   "meta.title": "Bagdat Amantay — Information Systems student, KBTU",
-  "meta.description": "Personal website of Bagdat Amantay: Information Systems student at KBTU interested in AI engineering and data.",
+  "meta.description": "Personal website of Bagdat Amantay: Information Systems student at KBTU who wants to work in data analytics and business analytics.",
   "meta.title404": "Page not found — Bagdat Amantay",
 
   "skip": "Skip to content",
@@ -21,8 +21,8 @@ window.I18N.en = {
 
   "intro.kicker": "Hello, I'm",
   "intro.name": "Bagdat Amantay",
-  "intro.role": "Information Systems student at KBTU · AI engineering & data",
-  "intro.text": "I am a third-year student at Kazakh-British Technical University. I like to understand how things work under the hood — from SQL queries to GPU kernels — and to turn that into working projects.",
+  "intro.role": "Information Systems student at KBTU · Data & business analytics",
+  "intro.text": "I am a third-year student at Kazakh-British Technical University. I want to work in data analytics and business analytics — for example, in a bank. I am building the base for it: SQL, statistics and data visualisation.",
   "intro.cta1": "Contact me",
   "intro.cta2": "See projects",
   "intro.photoAlt": "Photo of Bagdat Amantay",
@@ -119,11 +119,11 @@ window.I18N.en = {
   "plan.title": "Plans",
   "plan.lead": "Where I am heading.",
   "plan.p1.t": "Now",
-  "plan.p1": "Go deeper into machine learning and AI engineering — the Introduction to ML course and my own experiments with model training.",
+  "plan.p1": "Strengthen the basics of data analysis — SQL, statistics and visualisation — through my university courses and online certificates.",
   "plan.p2.t": "Next",
-  "plan.p2": "Get an internship in AI or data engineering and keep taking part in hackathons.",
+  "plan.p2": "Get an internship as a data analyst or business analyst, ideally in a bank, and keep taking part in hackathons.",
   "plan.p3.t": "Long term",
-  "plan.p3": "Graduate from KBTU and work as an engineer who makes AI models faster and cheaper to run.",
+  "plan.p3": "Graduate from KBTU and work as a data or business analyst who helps a company make decisions based on data.",
 
   "con.title": "Contact",
   "con.lead": "The easiest way to reach me is e-mail. You can also write through the form — it opens your mail app.",
