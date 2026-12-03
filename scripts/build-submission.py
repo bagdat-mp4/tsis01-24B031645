@@ -111,10 +111,10 @@ def cover(title, subtitle):
     rows = [("Student", f'{d["full_name"]} ({d["student_id"]})'), ("Group", d["group"]),
             ("Course", "CSCI2208 Software Engineering — TSIS #01"),
             ("Website", d["site_url"]), ("Repository", d["repo_url"]),
-            ("Release", f'{d["release_tag"]} → {tag}' if tag else f'{d["release_tag"]} (not tagged yet; built from commit {sha[:12]})'),
+            ("Release", f'{d["release_tag"]} → {tag}' if tag else f'{d["release_tag"]} (this PDF is part of the tagged commit; its full SHA is in submission/04_Demo.txt; built on top of {sha[:12]})'),
             ("AI tool", d["vibe_platform"]),
             ("Built", datetime.datetime.now().strftime("%Y-%m-%d %H:%M") + " from the Markdown/CSV sources in the repository")]
-    trs = "".join(f"<tr><td><b>{k}</b></td><td>{html.escape(v)}</td></tr>" for k, v in rows)
+    trs = "".join(f"<tr><td style=\"white-space:nowrap\"><b>{k}</b></td><td>{html.escape(v)}</td></tr>" for k, v in rows)
     return f'<section class="cover"><h1>{html.escape(title)}</h1><p>{html.escape(subtitle)}</p><table>{trs}</table></section>'
 
 
