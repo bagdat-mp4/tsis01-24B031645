@@ -1,5 +1,5 @@
 URL: https://bagdat.freedev.app
-Commit: aced1216a451006598d414b5bc616c0deed07e5b (tag v1.0)
+Commit: 8846e6b0383a891220516c7804dabd9b686b168f (tag v1.0)
 Test credentials: not required (the site has no login)
 Known limitations:
 - InfinityFree adds a JavaScript anti-bot check: the first visit is redirected with ?i=1; non-browser clients (curl, some crawlers) see a challenge page instead of the site.
