@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with results: [tests.csv](tests.csv) (51 tests: 47 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review; T-49…T-50 after my correction of the intro and plans texts and T-51 after the logo change on 2026-12-03).
+All executed tests with results: [tests.csv](tests.csv) (53 tests: 49 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review; T-49…T-50 after my correction of the intro and plans texts and T-51 after the logo change on 2026-12-03; T-52…T-53 Lighthouse on the live site on 2026-12-04).
 Raw outputs: [evidence/tests/](evidence/tests/).
 
 ## Requirements traceability
@@ -32,7 +32,7 @@ Non-functional checks without an AC: links T-12, security T-13, privacy T-14/T-1
 | W3C CSS validator | CSS validity | https://jigsaw.w3.org/css-validator/ | 0 errors |
 | `tests/reduced-motion-check.sh` (headless Chrome) | AC-11: with `--force-prefers-reduced-motion` all blocks visible at once and no letter animation | `./tests/reduced-motion-check.sh [URL]` | 28/28 visible vs 6/28 normally, local and live ([output](evidence/tests/ac11-reduced-motion.txt)) |
 | WCAG contrast script | contrast of all text colour pairs | see [contrast.txt](evidence/tests/contrast.txt) | all ≥ 4.5:1 |
-| Lighthouse | performance, accessibility, best practices on the **deployed** site | Chrome DevTools → Lighthouse, mobile | not run yet |
+| Lighthouse 13.6 | performance, accessibility, best practices, SEO on the **deployed** site | PageSpeed Insights (https://pagespeed.web.dev), mobile and desktop | mobile 92 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100 — NFR-06 (≥ 80) met (T-52, T-53, [output](evidence/tests/lighthouse-2026-12-04.txt), [mobile](evidence/tests/lighthouse-mobile-2026-12-04.png), [desktop](evidence/tests/lighthouse-desktop-2026-12-04.png)) |
 
 Environment: macOS, built-in Chromium 156 of the Claude desktop app (desktop 1280×800 and Android mobile emulation 375×812), local server `python3 -m http.server`.
 

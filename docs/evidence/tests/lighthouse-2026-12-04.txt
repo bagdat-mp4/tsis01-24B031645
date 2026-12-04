@@ -1,0 +1,35 @@
+Lighthouse on the deployed site (NFR-06), 2026-12-04 09:24 (UTC+5)
+Tool: PageSpeed Insights (https://pagespeed.web.dev), Lighthouse 13.6.0, HeadlessChromium 157
+URL: https://bagdat.freedev.app/  (the report screenshot shows the real hero, not the InfinityFree challenge page)
+Report: https://pagespeed.web.dev/analysis/https-bagdat-freedev-app/7m5x44r2asgccjvu6eoehg?form_factor=mobile
+Screenshots: lighthouse-mobile-2026-12-04.png, lighthouse-desktop-2026-12-04.png
+
+T-52  Mobile (Moto G Power emulation, slow 4G throttling)
+  Performance      92   (target NFR-06: >= 80)  PASS
+  Accessibility   100
+  Best practices  100
+  SEO             100
+  First Contentful Paint    1.5 s
+  Largest Contentful Paint  2.9 s
+  Total Blocking Time       0 ms
+  Cumulative Layout Shift   0
+  Speed Index               4.6 s
+  Hints (not errors): render-blocking requests (~470 ms),
+  image delivery (~30 KiB could be saved), 2 non-composited animations, 1 long main-thread task.
+
+T-53  Desktop
+  Performance     100
+  Accessibility   100
+  Best practices  100
+  SEO             100
+  First Contentful Paint    0.4 s
+  Largest Contentful Paint  0.4 s
+  Total Blocking Time       0 ms
+  Cumulative Layout Shift   0.009
+  Speed Index               1.0 s
+
+Unscored items Lighthouse lists for manual review (no change made):
+  strict HSTS, COOP origin isolation, Trusted Types. They do not change the scores; the page is static,
+  has no login and no user-generated HTML, so they were left for later.
+
+Decision: NFR-06 is met (mobile 92 >= 80). The hints are small and were not changed before the deadline.

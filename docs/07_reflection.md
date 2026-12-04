@@ -18,7 +18,7 @@ The independent review agent found 26 problems. Some were serious: the header br
 
 ## Remaining limitations
 
-The hosting's anti-bot check can block tools that do not run JavaScript. The contact form depends on the visitor's mail app. Kazakh and Russian need JavaScript. Fonts come from Google, which receives visitors' IP addresses. A test with another person and Lighthouse are still pending at the time of writing, and no supervision checkpoint has been recorded yet.
+The hosting's anti-bot check can block tools that do not run JavaScript. The contact form depends on the visitor's mail app. Kazakh and Russian need JavaScript. Fonts come from Google, which receives visitors' IP addresses. Lighthouse later gave the live site 92 on mobile; a test with another person and a supervision checkpoint are still pending.
 
 ## Next improvement
 
