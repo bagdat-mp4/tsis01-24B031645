@@ -1,6 +1,6 @@
 # Testing, security and quality
 
-All executed tests with results: [tests.csv](tests.csv) (53 tests: 49 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review; T-49…T-50 after my correction of the intro and plans texts and T-51 after the logo change on 2026-12-03; T-52…T-53 Lighthouse on the live site on 2026-12-04).
+All executed tests with results: [tests.csv](tests.csv) (59 tests: 55 PASS, 4 FAIL — every FAIL was fixed and re-tested: T-14→T-15, T-29→T-30, T-31→T-32, T-35→T-36; T-23…T-28 on the deployed site; T-29…T-39 after the agentic review; T-49…T-50 after my correction of the intro and plans texts and T-51 after the logo change on 2026-12-03; T-52…T-53 Lighthouse on the live site and T-54…T-59 manual test by another person on 2026-12-04).
 Raw outputs: [evidence/tests/](evidence/tests/).
 
 ## Requirements traceability
@@ -15,9 +15,9 @@ Raw outputs: [evidence/tests/](evidence/tests/).
 | AC-06 | FR-11 / US-04 menu, header fits, no h-scroll (375–1280 px) | T-07, T-23, T-29 (FAIL) → T-30, T-35 (FAIL) → T-36 | PASS |
 | AC-07 | FR-05 / US-05 subjects in 3 languages | T-08 | PASS |
 | AC-08 | FR-09 / US-06 validation messages | T-09 | PASS |
-| AC-09 | FR-09 / US-06 mail app opens pre-filled | M-01 (manual, planned) | not run yet |
+| AC-09 | FR-09 / US-06 mail app opens pre-filled | T-54 (M-01, another person, iPhone Safari) | PASS |
 | AC-10 | NFR-02 / US-07 keyboard, focus ring | T-10, T-31 (FAIL) → T-32 | PASS |
-| AC-11 | NFR-02 / US-08 reduced motion | T-47 (local), T-48 (hosted) — headless Chrome with `--force-prefers-reduced-motion` | PASS |
+| AC-11 | NFR-02 / US-08 reduced motion | T-47 (local), T-48 (hosted) — headless Chrome with `--force-prefers-reduced-motion`; T-55 on a real iPhone | PASS |
 | AC-12 | FR-12 / US-09 404 page | T-11 (local), T-27 (hosted) | PASS |
 
 Non-functional checks without an AC: links T-12, security T-13, privacy T-14/T-15, HTML/CSS validity T-16/T-17, contrast T-18, touch targets T-19, translations T-20, size T-21, browsers T-22.
@@ -43,9 +43,9 @@ Manual checks done by me in the same session:
 
 ## Manual user testing
 
-Required: at least one **other person** tests the site. Status: **not done yet** — planned after deployment so the tester uses the real HTTPS site on their own phone.
+Required: at least one **other person** tests the site. Status: **done on 2026-12-04** — a friend went through the checklist below on their own iPhone (Safari) on the live HTTPS site and answered that everything worked, with no remarks (T-54…T-59, [notes](evidence/tests/manual-test-2026-12-04.txt)). Limits: one tester and one device; the answer was short, so there are no timings or screenshots.
 
-Plan (checklist for the tester, ~10 minutes, results go into tests.csv as M-NN rows):
+Checklist for the tester (~10 minutes; results are in tests.csv as T-54…T-59):
 
 | ID | Task for the tester | AC |
 | --- | --- | --- |
@@ -77,7 +77,7 @@ Plan (checklist for the tester, ~10 minutes, results go into tests.csv as M-NN r
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | `.htaccess` redirects every HTTP request to HTTPS; all external resources (Google Fonts, GitHub) are `https://`; 0 `http://` URLs in `src/` | T-13; deployed check planned |
+| HTTPS | `.htaccess` redirects every HTTP request to HTTPS; all external resources (Google Fonts, GitHub) are `https://`; 0 `http://` URLs in `src/` | T-13; on the live site T-25 |
 | Security headers | CSP meta in both pages (`default-src 'self'`, no inline scripts, no `eval`, `object-src 'none'`); `.htaccess`: `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`; directory listing off; hidden/backup files denied | T-13 |
 | Input validation | name 2–60, e-mail pattern + ≤ 120, message 10–1000 chars; `maxlength` on fields; values are only URL-encoded into a `mailto:` link, never inserted as HTML (`textContent` only, no `innerHTML`) | T-09 |
 | Secrets | no credentials anywhere; `git log -p --all` scanned for tokens/keys/passwords → none; GitHub token stored only in macOS Keychain; hosting password not in repo | T-13 |

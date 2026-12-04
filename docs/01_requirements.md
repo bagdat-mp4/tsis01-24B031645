@@ -111,8 +111,8 @@ Priority: MoSCoW (M = must, S = should, C = could).
 | 6 | Contact form validation in three languages | FR-09 | M | 2 | done |
 | 7 | 404 page | FR-12 | C | 2 | done |
 | 8 | Deploy to InfinityFree, HTTPS check | T8 | M | 2 | done (2026-12-02) |
-| 9 | Tests (≥ 12), manual test with another person, agentic review fixes | T6, T7 | M | 3 | to do |
-| 10 | Photo (added later by me), final evidence, tag v1.0 | T8 | S | 3 | to do |
+| 9 | Tests (≥ 12), manual test with another person, agentic review fixes | T6, T7 | M | 3 | done (2026-12-04) |
+| 10 | Photo (added later by me), final evidence, tag v1.0 | T8 | S | 3 | done (2026-12-04) |
 
 Iteration 1 (1–2 Dec 2026): items 1–4 — the site works in three languages on desktop and mobile.
 Iteration 2 (2–4 Dec 2026): items 5–8 — visual polish, form, deployment.

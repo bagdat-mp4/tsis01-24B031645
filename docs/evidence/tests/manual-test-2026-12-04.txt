@@ -1,0 +1,26 @@
+Manual test by another person (M-01 … M-07), 2026-12-04
+Tester: a friend of the owner (name not published), own iPhone, Safari, live site https://bagdat.freedev.app
+How: I sent the checklist below to the tester in Telegram; the tester went through it on their phone and answered.
+
+Checklist sent (in Russian, shortened here):
+  1 (M-01, AC-09)  Fill the contact form and press "Отправить" — does the mail app open with subject and text?
+  2 (M-02, AC-11)  Turn on Reduce Motion (iPhone: Settings → Accessibility → Motion) and open the site — background still, all text visible?
+  3 (M-03, AC-01/AC-06)  Switch KK → RU → EN from the menu — anything left untranslated?
+  4 (M-04, AC-04)  Find where Bagdat studies and which school he finished — how long did it take?
+  5 (M-05, AC-12)  Open https://bagdat.freedev.app/abc — 404 page shown, can you go home?
+  6 (M-06, NFR-08)  Which phone and browser? Anything broken? (second browser if available)
+  7 (M-07, NFR-03)  What was confusing or ugly?
+
+Answer of the tester: everything is correct ("бәрі дұрыс") — all items worked, no problems, no remarks.
+Device: iPhone, Safari.
+
+Recorded as:
+  T-54 M-01 AC-09  PASS — mail app opened with the prepared message
+  T-55 M-02 AC-11  PASS — on a real phone with Reduce Motion on
+  T-56 M-03 AC-01  PASS — no untranslated text in KK / RU / EN on the phone
+  T-57 M-04 AC-04  PASS — education and school found (time not measured by the tester)
+  T-58 M-05 AC-12  PASS — 404 page and link home work
+  T-59 M-06 NFR-08 PASS — iPhone Safari; a second browser was not reported
+  M-07: no remarks
+
+Limits of this test: one tester, one device; the answer was short, so no timings or screenshots were collected.
